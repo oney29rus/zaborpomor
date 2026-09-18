@@ -79,6 +79,14 @@ jobs:
               echo ".env.local permissions OK (600)"
             fi
 
+            METRIKA_ID="112778177"
+            if grep -q '^NEXT_PUBLIC_YANDEX_METRIKA_ID=' .env.local; then
+              sed -i "s/^NEXT_PUBLIC_YANDEX_METRIKA_ID=.*/NEXT_PUBLIC_YANDEX_METRIKA_ID=${METRIKA_ID}/" .env.local
+            else
+              echo "NEXT_PUBLIC_YANDEX_METRIKA_ID=${METRIKA_ID}" >> .env.local
+            fi
+            echo "Metrika counter: ${METRIKA_ID}"
+
             echo "=== Building application ==="
             rm -rf .next
             npm run build
