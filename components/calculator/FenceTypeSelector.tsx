@@ -22,7 +22,7 @@ function CheckIndicator({ className = "" }: { className?: string }) {
   return (
     <span
       aria-hidden="true"
-      className={`flex h-3.5 w-3.5 items-center justify-center rounded-full bg-accent text-white ${className}`}
+      className={`flex items-center justify-center rounded-full text-white ${className}`}
     >
       <svg width="8" height="8" viewBox="0 0 12 12" fill="none">
         <path
@@ -64,7 +64,7 @@ function CompactFenceTypeGrid({
   onChange: (value: FenceTypeId) => void;
 }) {
   return (
-    <div className="grid grid-cols-2 gap-1 lg:grid-cols-3 lg:gap-2.5">
+    <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:gap-3">
       {fenceTypes.map((type) => {
         const isActive = value === type.id;
         const pricePerMeter = resolveFenceFromPricePerMeter(type.id);
@@ -79,45 +79,24 @@ function CompactFenceTypeGrid({
             type="button"
             aria-pressed={isActive}
             onClick={() => onChange(type.id)}
-            className={`relative flex flex-col rounded-lg border px-1 py-0.5 text-left transition-colors lg:h-[7.75rem] lg:overflow-hidden lg:rounded-xl lg:px-0 lg:py-0 ${
+            className={`relative flex flex-col items-center rounded-xl border bg-white px-1 py-2 text-center transition-colors lg:py-3 ${
               isActive
-                ? "border-accent bg-accent/[0.06] lg:bg-accent/[0.04]"
-                : "border-border bg-surface hover:border-muted"
+                ? "border-accent-text ring-1 ring-inset ring-accent-text"
+                : "border-border hover:border-muted"
             }`}
           >
-            {isActive ? (
-              <CheckIndicator className="absolute top-0.5 right-0.5 z-10 h-3 w-3 lg:top-1.5 lg:right-1.5 lg:h-4 lg:w-4" />
-            ) : null}
-
-            <div className="relative h-[40px] w-full overflow-hidden rounded border border-border/30 bg-white lg:hidden">
-              <FenceTypeSpriteThumb
-                typeId={type.id}
-                contained
-                className="absolute inset-0"
-              />
+            {isActive && (
+              <CheckIndicator className="absolute top-1.5 right-1.5 z-10 h-5 w-5 bg-[#11783f] [&_svg]:size-3.5" />
+            )}
+            <div className="h-14 w-full lg:h-20">
+              <FenceTypeSpriteThumb typeId={type.id} contained />
             </div>
-
-            <FenceTypeSpriteThumb
-              typeId={type.id}
-              className="hidden h-[100px] w-full shrink-0 lg:block"
-            />
-
-            <span className="mt-0.5 line-clamp-2 text-[0.6875rem] font-semibold leading-tight text-foreground lg:hidden">
+            <span className="mt-1 flex flex-1 items-center text-[clamp(0.75rem,3.6vw,0.875rem)] font-semibold leading-tight text-balance text-foreground [overflow-wrap:anywhere]">
               {type.label}
             </span>
-
-            <span className="mt-px text-[0.625rem] leading-none text-muted lg:hidden">
+            <span className="mt-1 text-[0.8125rem] leading-tight text-[#526059] lg:text-sm">
               {priceLabel}
             </span>
-
-            <div className="hidden flex-1 flex-col justify-center border-t border-border/70 px-3 py-2.5 lg:flex lg:px-2.5 lg:py-2">
-              <span className="text-sm font-semibold leading-snug text-foreground lg:text-[0.8125rem] lg:leading-tight">
-                {type.label}
-              </span>
-              <span className="mt-0.5 text-xs text-muted lg:mt-0 lg:text-[0.6875rem]">
-                {priceLabel}
-              </span>
-            </div>
           </button>
         );
       })}
@@ -158,7 +137,7 @@ function ScrollableFenceTypeGrid({
               }`}
             >
               {isActive ? (
-                <CheckIndicator className="absolute top-1.5 right-1.5 z-10 lg:h-4 lg:w-4" />
+                <CheckIndicator className="absolute top-1.5 right-1.5 z-10 h-3.5 w-3.5 bg-accent lg:h-4 lg:w-4" />
               ) : null}
 
               <FenceTypeSpriteThumb

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import {
   LENGTH_MAX,
   LENGTH_MIN,
@@ -18,23 +19,22 @@ export function LengthControl({
   onChange,
   compactMobile = false,
 }: LengthControlProps) {
+  const [draft, setDraft] = useState<string | null>(null);
   const decrease = () => onChange(clampLength(value - LENGTH_STEP));
   const increase = () => onChange(clampLength(value + LENGTH_STEP));
 
   const handleInputChange = (raw: string) => {
-    const parsed = Number.parseInt(raw, 10);
-    if (Number.isNaN(parsed)) {
-      return;
-    }
-    onChange(clampLength(parsed));
+    if (!/^\d*$/.test(raw)) return;
+    setDraft(raw);
+    if (raw !== "") onChange(clampLength(Number(raw)));
   };
 
   const btnClass = compactMobile
-    ? "inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-base font-medium text-foreground transition-colors hover:bg-background disabled:cursor-not-allowed disabled:opacity-40 lg:h-10 lg:w-10 lg:text-lg"
+    ? "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-base font-medium text-foreground transition-colors hover:bg-background disabled:cursor-not-allowed disabled:opacity-40 lg:h-10 lg:w-10 lg:text-lg"
     : "inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-xl font-medium text-foreground transition-colors hover:bg-background disabled:cursor-not-allowed disabled:opacity-40 lg:h-10 lg:w-10 lg:text-lg";
 
   const inputClass = compactMobile
-    ? "h-9 w-full rounded-lg border border-border bg-surface px-3 pr-8 text-center text-sm font-semibold text-foreground outline-none transition-colors focus:border-accent focus:ring-1 focus:ring-accent lg:h-10 lg:px-4 lg:pr-10 lg:text-base"
+    ? "h-11 w-full rounded-lg border border-border bg-surface px-3 pr-8 text-center text-base font-semibold text-foreground outline-none transition-colors focus:border-accent focus:ring-1 focus:ring-accent lg:h-10 lg:px-4 lg:pr-10 lg:text-base"
     : "h-12 w-full rounded-lg border border-border bg-surface px-4 pr-10 text-center text-lg font-semibold text-foreground outline-none transition-colors focus:border-accent focus:ring-1 focus:ring-accent lg:h-10 lg:text-base";
 
   const controls = (
@@ -60,7 +60,12 @@ export function LengthControl({
           min={LENGTH_MIN}
           max={LENGTH_MAX}
           step={LENGTH_STEP}
-          value={value}
+          value={draft ?? value}
+          onFocus={(event) => event.currentTarget.select()}
+          onBlur={() => setDraft(null)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") event.currentTarget.blur();
+          }}
           onChange={(event) => handleInputChange(event.target.value)}
           className={inputClass}
         />
@@ -88,10 +93,10 @@ export function LengthControl({
   return (
     <div>
       {compactMobile ? (
-        <div className="flex items-center gap-2 lg:block">
+        <div className="flex items-center gap-2">
           <span
             aria-hidden="true"
-            className="w-11 shrink-0 text-xs font-semibold text-foreground lg:hidden"
+            className="w-13 shrink-0 text-sm font-semibold text-foreground"
           >
             Длина
           </span>
@@ -101,6 +106,12 @@ export function LengthControl({
         </div>
       ) : (
         <div className="flex items-center gap-3">{controls}</div>
+      )}
+
+      {draft !== null && (Number(draft) < LENGTH_MIN || Number(draft) > LENGTH_MAX) && (
+        <p role="status" className="mt-1 text-sm text-accent-text">
+          Укажите длину от {LENGTH_MIN} до {LENGTH_MAX} м
+        </p>
       )}
 
       <input

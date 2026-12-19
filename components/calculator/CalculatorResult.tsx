@@ -33,7 +33,7 @@ export function CalculatorResult({
     result.kind === "priced" && canShowPricePerMeter(result);
 
   const shellClass = compactMobile
-    ? "mt-1.5 border-t border-border pt-2 max-lg:mt-1.5 max-lg:border-border/80 lg:mt-0 lg:border-t-0 lg:pt-0"
+    ? "mt-4 border-t border-border pt-4"
     : "border-t border-border pt-4 lg:border-t-0 lg:pt-0";
 
   const summaryLine = buildCalculatorSummaryLine(params, parameterFlags);
@@ -66,7 +66,7 @@ export function CalculatorResult({
           <p
             className={`font-bold leading-none tracking-tight text-foreground ${
               compactMobile
-                ? "mt-0.5 text-[1.25rem] lg:mt-2 lg:text-[2rem]"
+                ? "mt-1 text-[1.75rem] lg:mt-2 lg:text-[2rem]"
                 : "mt-2 text-[clamp(1.875rem,4vw,2.25rem)] lg:text-[2rem]"
             }`}
           >
@@ -87,7 +87,7 @@ export function CalculatorResult({
       )}
 
       <p
-        className={`text-foreground/80 ${compactMobile ? "mt-1 text-xs leading-snug lg:mt-3 lg:text-[0.875rem]" : "mt-3 text-sm lg:text-[0.875rem]"}`}
+        className={`text-foreground/80 ${compactMobile ? "mt-2 text-sm leading-snug lg:mt-3 lg:text-[0.875rem]" : "mt-3 text-sm lg:text-[0.875rem]"}`}
       >
         {summaryLine}
       </p>
@@ -99,11 +99,11 @@ export function CalculatorResult({
         комплектации.
       </p>
 
-      <div className={compactMobile ? "mt-2 lg:mt-4" : "mt-4"}>
+      <div className={compactMobile ? "mt-3 lg:mt-4" : "mt-4"}>
         {!isFormOpen ? (
           <Button
             type="button"
-            className={`w-full ${compactMobile ? "max-lg:!h-10 max-lg:!min-h-10 max-lg:!py-0 max-lg:text-sm" : ""}`}
+            className={`w-full ${compactMobile ? "!min-h-12 !bg-[#11783f] hover:!bg-[#0b6333]" : ""}`}
             onClick={handleOpenForm}
           >
             Получить точный расчёт

@@ -64,13 +64,13 @@ export function CalculatorSection({
     <section id={id} className={sectionClassName}>
       <div className={SECTION_CONTAINER}>
         <div className="max-w-2xl">
-          <p className={labelClassName}>{label}</p>
+          {label && <p className={labelClassName}>{label}</p>}
           <h2 className={titleClassName}>{title}</h2>
           <p className={`${descClassName} ${compactMobile ? "max-lg:hidden" : ""}`}>{description}</p>
         </div>
 
         <div
-          className={`${contentMtClassName} ${isUniversal ? "max-lg:overflow-x-hidden" : ""}`}
+          className={`${contentMtClassName} ${isUniversal ? "max-lg:min-w-0" : ""}`}
         >
           <CalculatorWidget
             config={resolvedConfig}

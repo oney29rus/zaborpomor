@@ -39,13 +39,14 @@ export function WorksSection({
     >
       <div className={SECTION_CONTAINER}>
         <div className="max-w-2xl">
-          <p className={SECTION_LABEL}>Реальные объекты</p>
+          {!compactMobile && <p className={SECTION_LABEL}>Реальные объекты</p>}
           <h2 className={titleClassName}>
-            Посмотрите, какие заборы мы уже установили
+            {compactMobile ? "Наши работы" : "Посмотрите, какие заборы мы уже установили"}
           </h2>
           <p className={descClassName}>
-            Показываем реальные работы в Архангельске и области: длина,
-            материал, высота и срок монтажа.
+            {compactMobile
+              ? "Заборы, которые мы установили в Архангельске и области."
+              : "Показываем реальные работы в Архангельске и области: длина, материал, высота и срок монтажа."}
           </p>
         </div>
 
@@ -60,7 +61,7 @@ export function WorksSection({
         </div>
 
         <div className="mt-4 text-center lg:mt-6">
-          <Link href="/raboty/" className={SECTION_LINK}>
+          <Link href="/raboty" className={SECTION_LINK}>
             Смотреть все работы →
           </Link>
         </div>

@@ -12,14 +12,19 @@ export function WicketToggle({
   compactMobile = false,
 }: WicketToggleProps) {
   const compactRow = (
-    <div className="flex items-center justify-between gap-2 py-0">
-      <span className="text-xs font-semibold text-foreground">Нужна калитка</span>
-      <button
-        type="button"
-        role="switch"
-        aria-checked={value}
-        aria-label="Нужна калитка"
-        onClick={() => onChange(!value)}
+    <button
+      type="button"
+      role="switch"
+      aria-checked={value}
+      aria-label="Нужна калитка"
+      onClick={() => onChange(!value)}
+      className="flex min-h-11 w-full items-center justify-between gap-2 text-left"
+    >
+      <span className="text-sm font-semibold text-foreground">
+        Нужна калитка
+        {value && <span className="block text-xs font-normal text-muted">Стоимость уточним при замере</span>}
+      </span>
+      <span
         className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors ${
           value ? "bg-accent" : "bg-border"
         }`}
@@ -29,8 +34,8 @@ export function WicketToggle({
             value ? "translate-x-6" : "translate-x-1"
           }`}
         />
-      </button>
-    </div>
+      </span>
+    </button>
   );
 
   if (compactMobile) {
