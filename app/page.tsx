@@ -24,7 +24,7 @@ import { buildFaqPageJsonLd } from "@/lib/seo/json-ld";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = createPageMetadata({
-  title: "Заборы Поморья — заборы под ключ в Архангельской области",
+  title: "Заборы под ключ в Архангельской области — цены с установкой",
   description:
     "Заборы под ключ с материалом и монтажом в Архангельске, Северодвинске и Новодвинске. 6 видов заборов, ворота, бесплатный замер и гарантия 24 месяца.",
   path: "/",

@@ -86,7 +86,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     images: [WORK_IMAGES.metallTaynokurye],
     imageAlt: WORK_IMAGE_ALTS.metallTaynokurye,
     description:
-      "Забор из премиум металлоштакетника высотой 1,5 м. 20 метров установили за 1 день.",
+      "Забор из премиального металлоштакетника высотой 1,5 м. 20 метров установили за 1 день.",
     layout: "compact",
   },
   {
@@ -441,7 +441,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     images: [WORK_IMAGES.derevyannyyZaostrovye],
     imageAlt: WORK_IMAGE_ALTS.derevyannyyZaostrovye,
     description:
-      "Забор из деревянного штакетника высотой 1,8 м. Расстояние между штакетником — 2 см.",
+      "Забор из деревянного штакетника высотой 1,8 м. Расстояние между планками — 2 см.",
     layout: "compact",
   },
   {
@@ -564,7 +564,7 @@ export const WORK_PROJECTS: WorkProject[] = [
     images: [WORK_IMAGES.novodvinskNadezhda],
     imageAlt: WORK_IMAGE_ALTS.novodvinskNadezhda,
     description:
-      "40 метров металлоштакетника в шахматном порядке, цвет шоколад. Откатные ворота и калитка — в подарок.",
+      "40 метров металлоштакетника в шахматном порядке, цвет шоколад. Установили откатные ворота. Калитка — в подарок.",
     layout: "compact",
   },
   {

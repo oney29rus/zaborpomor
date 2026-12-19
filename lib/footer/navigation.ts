@@ -48,8 +48,7 @@ export const FOOTER_CONFIG: FooterConfig = {
     phoneHref: PHONE_HREF,
     social: {
       label: "ВКонтакте →",
-      // TODO: добавить реальный URL группы ВКонтакте
-      href: null,
+      href: "https://vk.com/zaborpomor",
     },
   },
   fenceLinks: {
@@ -104,18 +103,23 @@ export const FOOTER_CONFIG: FooterConfig = {
       },
       {
         label: "Цены",
-        href: "/ceny/",
-        published: false,
+        href: "/#prices",
+        published: true,
       },
       {
         label: "О компании",
-        href: "/o-kompanii/",
-        published: false,
+        href: "/#why-us",
+        published: true,
       },
       {
         label: "Контакты",
-        href: "/kontakty/",
-        published: false,
+        href: "/kontakty",
+        published: true,
+      },
+      {
+        label: "Расчёт по размерам участка",
+        href: "/sovety/stoimost-zabora",
+        published: true,
       },
     ],
   },

@@ -131,7 +131,7 @@ export const SEVERODVINSK_OTKATNYE_PAGE: ServicePageContent = {
   },
   works: {
     title: "Откатные ворота в Северодвинске — наши работы",
-    projectSlugs: [...SEVERODVINSK_WORK_SLUGS.gates],
+    projectSlugs: [...SEVERODVINSK_WORK_SLUGS.otkatnye],
   },
   process: {
     title: "Этапы установки откатных ворот",

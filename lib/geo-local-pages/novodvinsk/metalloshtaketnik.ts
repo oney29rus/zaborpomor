@@ -30,7 +30,7 @@ export const NOVODVINSK_METALLOSHTAKETNIK_PAGE: FencePageContent = {
     title:
       "Забор из металлического штакетника в Новодвинске — цена | Заборы Поморья",
     description:
-      "Заборы из металлического штакетника и евроштакетника в Новодвинске с установкой. Цена за метр, варианты заполнения, бесплатный замер и гарантия 24 месяца.",
+      "Евроштакетник под ключ в Новодвинске. Сравните зазоры 2 и 4 см и шахматку на 30 м. Фото из СНТ «Автомобилист», «Дружба» и «Надежда».",
     canonicalPath: CANONICAL_PATH,
   },
   breadcrumbs: novodvinskBreadcrumbs(
@@ -40,7 +40,7 @@ export const NOVODVINSK_METALLOSHTAKETNIK_PAGE: FencePageContent = {
   hero: {
     label: "МЕТАЛЛИЧЕСКИЙ ШТАКЕТНИК",
     title: "Заборы из металлического штакетника в Новодвинске",
-    description: `Металлический штакетник также называют металлоштакетником или евроштакетником. Изготовим и установим забор — ${fencePriceFromLabel15("metalloshtaketnik")} с материалом и монтажом.`,
+    description: `В СНТ «Автомобилист» поставили графитовый штакетник, а в «Надежде» — шоколадную шахматку с откатными воротами. Сравните варианты для своего участка. Цена за метр — ${fencePriceFromLabel15("metalloshtaketnik")} с материалом и монтажом.`,
     priceLabel: fencePriceFromLabel15("metalloshtaketnik"),
     priceCaption: "с материалом и монтажом",
     primaryCtaLabel: "Рассчитать стоимость",

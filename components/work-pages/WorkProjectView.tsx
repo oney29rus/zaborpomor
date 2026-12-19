@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { PROJECT_NOTES } from "@/lib/works/project-notes";
+import { getGeoPageLink } from "@/lib/works/geo-mapping";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -32,6 +35,7 @@ export function WorkProjectView({ project }: WorkProjectViewProps) {
     { label: project.title, href: workProjectPath(project.slug) },
   ];
 
+  const geo = getGeoPageLink(project);
   const specs = getWorkProjectSpecs(project);
   const narrative = buildWorkProjectNarrative(project);
   const similarProjects = getSimilarWorkProjects(project);
@@ -90,15 +94,24 @@ export function WorkProjectView({ project }: WorkProjectViewProps) {
                 {narrative}
               </p>
 
+              {PROJECT_NOTES[project.slug] && (
+                <p className="mt-3 leading-relaxed text-foreground/90 sm:text-lg">
+                  {PROJECT_NOTES[project.slug]}
+                </p>
+              )}
+              {geo && (
+                <Link href={geo.href.replace(/\/$/, "")} className="mt-4 inline-block font-semibold text-accent-text">
+                  {geo.label} →
+                </Link>
+              )}
+
               {project.priceLabel ? (
                 <div className="mt-6 rounded-2xl border border-border bg-[#f5f5f5] p-4 sm:p-5">
                   <p className="text-sm font-medium text-muted">
                     Стоимость на объекте
                   </p>
                   <p className="mt-1 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-                    {project.priceLabel.startsWith("от")
-                      ? project.priceLabel
-                      : `от ${project.priceLabel}`}
+                    {project.priceLabel}
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-muted">
                     Цена указана для этого выполненного объекта. Текущая

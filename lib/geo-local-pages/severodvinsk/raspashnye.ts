@@ -119,7 +119,7 @@ export const SEVERODVINSK_RASPASHNYE_PAGE: ServicePageContent = {
   },
   works: {
     title: "Распашные ворота в Северодвинске — наши работы",
-    projectSlugs: [...SEVERODVINSK_WORK_SLUGS.gates],
+    projectSlugs: [...SEVERODVINSK_WORK_SLUGS.raspashnye],
   },
   process: {
     title: "Этапы установки распашных ворот",

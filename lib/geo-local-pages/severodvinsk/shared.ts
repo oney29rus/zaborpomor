@@ -23,7 +23,11 @@ export const SEVERODVINSK_WORK_SLUGS = {
     "metalloshtaketnik-shahmatka-snt-uyma",
     "metalloshtaketnik-shahmatka-snt-dvina",
   ],
-  gates: ["profnastil-snt-sever", "kombinirovannyy-zabor-snt-pomorochka"],
+  raspashnye: ["kombinirovannyy-zabor-snt-pomorochka"],
+  otkatnye: [
+    "metalloshtaketnik-shahmatka-snt-uyma",
+    "metalloshtaketnik-shahmatka-snt-dvina",
+  ],
 } as const;
 
 export function buildSeverodvinskGeo(options: {

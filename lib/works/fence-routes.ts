@@ -47,6 +47,12 @@ function isPvhSetkaProject(project: WorkProject): boolean {
 
 /** Ссылка на товарную страницу вида забора для объекта. */
 export function getFencePageLink(project: WorkProject): FencePageLink {
+  const city = project.city === "Северодвинск" ? "severodvinsk"
+    : project.city === "Новодвинск" ? "novodvinsk" : null;
+  if (city && (project.filterCategory === "metalloshtaketnik" || project.filterCategory === "profnastil")) {
+    const base = FENCE_ROUTE_BY_CATEGORY[project.filterCategory];
+    return { ...base, href: `/${city}${base.href}` };
+  }
   if (project.filterCategory === "setka" && isPvhSetkaProject(project)) {
     return {
       href: "/zabory/svarnaya-setka-pvh/",
@@ -58,5 +64,5 @@ export function getFencePageLink(project: WorkProject): FencePageLink {
 }
 
 export function getFenceCalculatorHref(project: WorkProject): string {
-  return `${getFencePageLink(project).href}#calculator`;
+  return `${getFencePageLink(project).href.replace(/\/$/, "")}#calculator`;
 }

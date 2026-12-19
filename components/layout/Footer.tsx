@@ -70,7 +70,7 @@ export function Footer() {
                 href={company.social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`mt-3 inline-flex ${linkClassName} lg:mt-4`}
+                className={`mt-3 block w-fit ${linkClassName} lg:mt-4`}
               >
                 {company.social.label}
               </a>
