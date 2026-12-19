@@ -110,7 +110,7 @@ export function getWorkProjectSpecs(project: WorkProject): WorkProjectSpecItem[]
     items.push({ label: "Комплектация", value: project.configuration });
   }
 
-  if (project.gift) {
+  if (project.gift && wicket !== "В подарок") {
     items.push({ label: "Подарок", value: project.gift });
   }
 
@@ -124,6 +124,7 @@ export function getWorkProjectSpecs(project: WorkProject): WorkProjectSpecItem[]
 
   if (
     project.material &&
+    !/^(зазор|шахматное расположение)/i.test(project.material) &&
     project.material.toLowerCase() !== project.fenceType.toLowerCase()
   ) {
     items.push({ label: "Материал", value: project.material });

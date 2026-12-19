@@ -1,3 +1,4 @@
+import { LocalEstimates } from "./LocalEstimates";
 import { CalculatorSection } from "@/components/calculator/CalculatorSection";
 import { getFencePageCalculatorConfig } from "@/lib/calculator/config";
 import { FinalCtaSection } from "@/components/cta/FinalCtaSection";
@@ -51,6 +52,7 @@ export function FencePageView({ content }: FencePageViewProps) {
         />
         <SpecsStrip specs={content.specs} />
         <FencePricingSection pricing={content.pricing} />
+        <LocalEstimates path={content.seo.canonicalPath} />
         <FenceIncludesSection includes={content.includes} />
         <FenceMountOnlyCta />
         <CalculatorSection
@@ -60,6 +62,13 @@ export function FencePageView({ content }: FencePageViewProps) {
           description={content.calculator.description}
           initialParams={content.calculator.initialParams}
         />
+        {["metalloshtaketnik", "profnastil", "3d-setka", "derevyannyy-shtaketnik"].includes(content.fenceTypeId) && (
+          <div className="bg-background px-4 pb-6 text-center">
+            <a href="/konstruktor" className="inline-flex min-h-12 items-center rounded-xl border border-accent-text px-5 py-3 font-semibold text-accent-text">
+              Примерить забор на фото участка →
+            </a>
+          </div>
+        )}
         <FenceVariantsSection
           title={content.variants.title}
           items={content.variants.items}

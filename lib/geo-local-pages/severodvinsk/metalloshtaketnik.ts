@@ -30,7 +30,7 @@ export const SEVERODVINSK_METALLOSHTAKETNIK_PAGE: FencePageContent = {
     title:
       "Забор из металлического штакетника в Северодвинске — цена | Заборы Поморья",
     description:
-      "Заборы из металлического штакетника и евроштакетника в Северодвинске с установкой. Расчёт цены за метр, бесплатный замер и гарантия 24 месяца.",
+      "Евроштакетник под ключ в Северодвинске. Смета на 42 м с откатными воротами, примеры из СНТ «Двина» и «Уйма», калькулятор.",
     canonicalPath: CANONICAL_PATH,
   },
   breadcrumbs: severodvinskBreadcrumbs(
@@ -41,7 +41,7 @@ export const SEVERODVINSK_METALLOSHTAKETNIK_PAGE: FencePageContent = {
     label: "МЕТАЛЛИЧЕСКИЙ ШТАКЕТНИК",
     title: "Заборы из металлического штакетника в Северодвинске",
     description:
-      `Металлический штакетник также называют металлоштакетником или евроштакетником. Изготовим и установим забор в Северодвинске и ближайших СНТ — ${fencePriceFromLabel15("metalloshtaketnik")} с материалом и монтажом.`,
+      `В СНТ «Двина» и «Уйма» мы установили штакетник шахматкой с откатными воротами. Посмотрите оба объекта и сравните стоимость одного и двух рядов. Цена за метр — ${fencePriceFromLabel15("metalloshtaketnik")} с материалом и монтажом.`,
     priceLabel: fencePriceFromLabel15("metalloshtaketnik"),
     priceCaption: "с материалом и монтажом",
     primaryCtaLabel: "Рассчитать стоимость",

@@ -6,7 +6,7 @@ export const HOMEPAGE_FEATURED_WORK_SLUGS = [
   "3d-katuninec",
   "derevyannyy-shtaketnik-zaostrovye",
   "profnastil-snt-sever",
-  "setka-ocinc",
+  "setka-ocink",
   "setka-pvh-25",
   "metalloshtaketnik-derevnya-buty",
 ] as const;

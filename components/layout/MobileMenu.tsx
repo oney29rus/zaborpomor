@@ -7,6 +7,7 @@ import { NAV_LINKS, PHONE, PHONE_HREF } from "@/lib/constants";
 
 const mobileLinks = [
   ...NAV_LINKS,
+  { label: "Контакты", href: "/kontakty" },
   { label: "Примерить забор на фото", href: "/konstruktor" },
 ];
 

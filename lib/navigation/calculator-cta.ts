@@ -13,6 +13,8 @@ const CALCULATOR_PATH_PREFIXES = [
  * — иначе → /#calculator.
  */
 export function getCalculatorCtaHref(pathname: string): string {
+  if (pathname === "/sovety/stoimost-zabora") return "#plot";
+  if (/^\/(severodvinsk|novodvinsk)\/vorota\//.test(pathname)) return "#request";
   if (pathname === "/") {
     return "#calculator";
   }

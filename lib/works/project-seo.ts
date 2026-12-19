@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/constants";
 import { createPageMetadata } from "@/lib/seo/metadata";
-import { workProjectPath } from "@/lib/urls";import { formatWorkLocation } from "./format";
+import { workProjectPath } from "@/lib/urls";
 import { WORK_PROJECTS } from "./projects";
 import type { WorkProject } from "./types";
 
@@ -66,26 +66,15 @@ export function auditWorkProjects(): {
 }
 
 export function buildWorkProjectDescription(project: WorkProject): string {
-  const location = formatWorkLocation(project);
-  const locationPart =
-    location !== "Населённый пункт уточняется" ? ` в ${location}` : "";
-  const details: string[] = [];
-
-  if (project.length !== null) {
-    details.push(`${project.length} м`);
-  }
-
-  if (project.height !== null) {
-    details.push(`высота ${project.height.toString().replace(".", ",")} м`);
-  }
-
-  if (project.duration) {
-    details.push(`монтаж ${project.duration}`);
-  }
-
-  const detailText = details.length > 0 ? `: ${details.join(", ")}` : "";
-
-  return `Установили забор из ${project.fenceType.toLowerCase()}${locationPart}${detailText}. Фото готовой работы и стоимость.`;
+  // Standalone labels keep proper nouns and compound materials in their original form.
+  const details = [
+    project.title,
+    project.city && !project.title.includes(project.city) ? project.city : null,
+    project.length != null ? `длина ${project.length} м` : null,
+    project.height != null ? `высота ${String(project.height).replace(".", ",")} м` : null,
+    project.duration ? `монтаж за ${project.duration}` : null,
+  ].filter(Boolean);
+  return `${details.join(", ")}. Фото и стоимость на момент установки.`;
 }
 
 export function buildWorkProjectMetadata(project: WorkProject): Metadata {

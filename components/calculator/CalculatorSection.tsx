@@ -77,6 +77,13 @@ export function CalculatorSection({
             defaultFenceType={defaultFenceType ?? resolvedConfig.defaultFenceType}
             initialParams={initialParams}
           />
+          {compactMobile && (
+            <p className="mt-5 text-center lg:text-left">
+              <Link className="font-semibold text-accent-text" href="/sovety/stoimost-zabora">
+                Не знаете длину? Рассчитайте по сторонам участка →
+              </Link>
+            </p>
+          )}
           {isUniversal ? (
             <p className="mt-2 text-center text-sm text-muted max-lg:mt-2 lg:mt-4 lg:text-left">
               <Link
