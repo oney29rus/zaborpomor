@@ -39,6 +39,14 @@ export default function HomePage() {
       <Header />
       <main className="flex flex-1 flex-col">
         <Hero />
+        <div className="bg-background px-4 pt-4 text-center">
+          <a
+            href="/konstruktor"
+            className="inline-flex min-h-12 items-center justify-center rounded-xl bg-accent px-6 py-3 text-center font-semibold text-white transition-colors hover:bg-accent-hover"
+          >
+            Примерить забор на своём участке
+          </a>
+        </div>
         <CalculatorSection compactMobile />
         <CitiesHubSection />
         <FenceTypesSection />
