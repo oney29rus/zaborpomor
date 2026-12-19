@@ -60,7 +60,7 @@ export function GatesSelector({
             onClick={() => onChange(option.id)}
             className={`rounded-lg border text-center transition-colors lg:py-2 ${
               compactMobile
-                ? "min-h-9 px-1 py-1.5 lg:min-h-10 lg:px-3 lg:py-2.5 lg:text-left"
+                ? "min-h-11 px-1 py-1.5 lg:min-h-10 lg:px-3 lg:py-2.5 lg:text-left"
                 : "px-3 py-2.5 text-left"
             } ${
               isActive
@@ -71,13 +71,13 @@ export function GatesSelector({
             <span
               className={`block font-semibold text-foreground lg:text-[0.875rem] ${
                 compactMobile
-                  ? "text-[0.6875rem] leading-tight lg:text-sm"
+                  ? "text-[clamp(0.75rem,3.4vw,0.875rem)] leading-tight lg:text-sm"
                   : "text-sm"
               }`}
             >
               {displayLabel}
             </span>
-            {option.note && !compactMobile ? (
+            {option.note ? (
               <span className="mt-0.5 block text-xs text-muted">
                 {option.note}
               </span>

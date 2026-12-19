@@ -1,3 +1,4 @@
+import { WORK_IMAGES } from "@/lib/works/assets";
 import { Header } from "@/components/layout/Header";
 import { CalculatorSection } from "@/components/calculator/CalculatorSection";
 import { FenceTypesSection } from "@/components/catalog/FenceTypesSection";
@@ -27,7 +28,7 @@ export const metadata = createPageMetadata({
   description:
     "Заборы под ключ с материалом и монтажом в Архангельске, Северодвинске и Новодвинске. 6 видов заборов, ворота, бесплатный замер и гарантия 24 месяца.",
   path: "/",
-  image: "/images/hero-fence.jpg",
+  image: WORK_IMAGES.metallSvyazist,
 });
 
 export default function HomePage() {
@@ -36,20 +37,23 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={faqJsonLd} />
-      <Header />
+      <Header home />
       <main className="flex flex-1 flex-col">
         <Hero />
-        <div className="bg-background px-4 pt-4 text-center">
-          <a
-            href="/konstruktor"
-            className="inline-flex min-h-12 items-center justify-center rounded-xl bg-accent px-6 py-3 text-center font-semibold text-white transition-colors hover:bg-accent-hover"
-          >
-            Примерить забор на своём участке
-          </a>
-        </div>
-        <CalculatorSection compactMobile />
-        <CitiesHubSection />
+        <CalculatorSection
+          compactMobile
+          label=""
+          title="Калькулятор забора"
+          description="В расчёт входят материалы и монтаж. Точную цену назовём после замера."
+        />
+        <WorksSection
+          projectSlugs={[...HOMEPAGE_FEATURED_WORK_SLUGS]}
+          showFilters={false}
+          mobileLayout="grid-two"
+          compactMobile
+        />
         <FenceTypesSection />
+        <PricingSection />
         <CityMountOnlyPromo
           label="Монтаж из вашего материала"
           title="Материал для забора уже куплен?"
@@ -62,15 +66,9 @@ export default function HomePage() {
           compactMobile
         />
         <AdditionalServicesSection compactMobile />
-        <WorksSection
-          projectSlugs={[...HOMEPAGE_FEATURED_WORK_SLUGS]}
-          showFilters={false}
-          mobileLayout="grid-two"
-          compactMobile
-        />
-        <PricingSection />
         <WhyUsSection />
         <ProcessSection />
+        <CitiesHubSection />
         <FaqSection />
         <FinalCtaSection
           compactMobile

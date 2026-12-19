@@ -57,7 +57,7 @@ function FieldLabel({
 }) {
   return (
     <p
-      className={`font-semibold text-foreground ${compactMobile ? "mb-0 text-xs lg:mb-2 lg:text-sm" : "mb-2 text-sm"}`}
+      className={`font-semibold text-foreground ${compactMobile ? "mb-1.5 text-sm lg:mb-2" : "mb-2 text-sm"}`}
     >
       {children}
     </p>
@@ -136,7 +136,7 @@ export function CalculatorParameters({
   );
 
   return (
-    <div className={compactMobile ? "space-y-1.5 lg:space-y-3.5" : "space-y-4 lg:space-y-3.5"}>
+    <div className={compactMobile ? "space-y-3.5" : "space-y-4 lg:space-y-3.5"}>
       <div>
         {!compactMobile ? (
           <FieldLabel compactMobile={compactMobile}>Длина</FieldLabel>

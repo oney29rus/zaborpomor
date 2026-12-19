@@ -11,16 +11,12 @@ export function CalculatorPanelHeader({
 }: CalculatorPanelHeaderProps) {
   return (
     <div
-      className={`flex items-baseline gap-1.5 ${compactMobile ? "mb-0 lg:mb-3 lg:gap-2.5" : "mb-3 gap-2.5"}`}
+      className={`mb-3 flex gap-2.5 ${compactMobile ? "items-center" : "items-baseline"}`}
     >
-      <span className={`font-semibold tracking-[0.12em] text-accent ${compactMobile ? "text-[0.6875rem] lg:text-xs" : "text-xs"}`}>
-        {step}
+      <span className={`text-xs font-semibold ${compactMobile ? "inline-flex size-6 items-center justify-center rounded-full bg-[#11783f] text-white" : "tracking-[0.12em] text-accent"}`}>
+        {compactMobile ? Number(step) : step}
       </span>
-      <h3
-        className={`font-semibold text-foreground ${compactMobile ? "text-sm lg:text-base" : "text-base"}`}
-      >
-        {title}
-      </h3>
+      <h3 className="text-base font-semibold text-foreground">{title}</h3>
     </div>
   );
 }

@@ -5,6 +5,11 @@ import { createPortal } from "react-dom";
 import { HeaderCalculatorCta } from "@/components/layout/HeaderCalculatorCta";
 import { NAV_LINKS, PHONE, PHONE_HREF } from "@/lib/constants";
 
+const mobileLinks = [
+  ...NAV_LINKS,
+  { label: "Примерить забор на фото", href: "/konstruktor" },
+];
+
 export function MobileMenu() {
   const [open, setOpen] = useState(false);
 
@@ -30,11 +35,11 @@ export function MobileMenu() {
           className="fixed left-0 right-0 top-14 z-[61] max-h-[calc(100dvh-3.5rem)] overflow-y-auto border-b border-border bg-white shadow-md lg:hidden"
         >
           <nav className="flex flex-col px-3 py-1.5">
-            {NAV_LINKS.map((link) => (
+            {mobileLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                className="rounded-lg px-3 py-2 text-[0.9375rem] font-medium text-foreground transition-colors hover:bg-background"
+                className="flex min-h-11 items-center rounded-lg px-3 py-2 text-[0.9375rem] font-medium text-foreground transition-colors hover:bg-background"
                 onClick={closeMenu}
               >
                 {link.label}

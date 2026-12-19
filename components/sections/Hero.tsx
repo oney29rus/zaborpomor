@@ -1,129 +1,94 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ButtonLink } from "@/components/ui/Button";
-import { HERO_BENEFITS } from "@/lib/constants";
+import { formatPrice } from "@/lib/calculator/format";
+import { getCalculatorFenceTypesSortedByPrice } from "@/lib/calculator/prices";
+import { CITIES, HERO_BENEFITS } from "@/lib/constants";
+import { SECTION_CONTAINER } from "@/lib/section-styles";
+import { WORK_IMAGES, WORK_IMAGE_ALTS } from "@/lib/works/assets";
 import { WORKS_ALL_HREF } from "@/lib/works/projects";
-import {
-  SECTION_CONTAINER,
-  SECTION_LABEL,
-} from "@/lib/section-styles";
 
-const HERO_PRIMARY_CTA_CLASS =
-  "w-full max-lg:!h-[3.375rem] max-lg:!min-h-[3.375rem] max-lg:px-5 max-lg:!py-0 max-lg:text-[1.0625rem] sm:w-auto lg:!h-auto lg:!min-h-12 lg:px-8 lg:!py-3 lg:text-base";
-
-const HERO_SECONDARY_CTA_CLASS =
-  "w-full sm:w-auto lg:!h-auto lg:!min-h-12 lg:px-8 lg:!py-3 lg:text-base";
-
-const HERO_MOBILE_BENEFIT_LABELS: Record<(typeof HERO_BENEFITS)[number], string> = {
-  "Своё производство": "Своё производство",
-  "Гарантия 24 месяца": "Гарантия 24 мес.",
-  "Бесплатный замер": "Бесплатный замер",
+const icons = {
+  pin: "M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z",
+  camera: "M4 7h3l2-3h6l2 3h3a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z",
+  gallery: "M7 3h13a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM2 7v12a2 2 0 0 0 2 2h13M6 14l4-4 3 3 3-4 5 5M11 7h.01",
+  calculator: "M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM8 6h8v3H8zM8 13h.1m3.9 0h.1m3.9 0h.1M8 17h.1m3.9 0h.1m3.9 0h.1",
+  "Своё производство": "M3 21V9l6 4V9l6 4 1-10h3l2 18H3ZM7 17h1m3 0h1m3 0h1",
+  "Гарантия 24 месяца": "M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5ZM8.5 12l2.5 2.5L16 9",
+  "Бесплатный замер": "M2 16 16 2l6 6L8 22ZM6 12l3 3m0-6 2 2m1-5 3 3",
 };
 
-export function Hero() {
+function Icon({ name, className = "size-5" }: { name: keyof typeof icons; className?: string }) {
   return (
-    <section className="bg-background">
-      <div
-        className={`${SECTION_CONTAINER} max-sm:!px-5 max-sm:pt-[24px] max-sm:pb-12 max-lg:flex max-lg:flex-col max-sm:gap-0 sm:max-lg:gap-1 max-lg:pb-0 max-lg:pt-0.5 sm:py-10 lg:grid lg:grid-cols-2 lg:items-center lg:gap-10 lg:py-10`}
-      >
-        <div className="contents lg:flex lg:flex-col lg:justify-center">
-          <p
-            className={`order-1 lg:order-none ${SECTION_LABEL} max-sm:text-[0.6875rem] max-sm:leading-none max-sm:tracking-[0.1em] min-[360px]:max-sm:text-xs sm:max-lg:text-[0.6875rem] sm:max-lg:leading-none sm:max-lg:tracking-[0.1em] min-[360px]:sm:max-lg:text-xs`}
-          >
-            Производство и монтаж заборов
-          </p>
+    <svg className={`shrink-0 ${className}`} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d={icons[name]} />
+    </svg>
+  );
+}
 
-          <h1 className="order-2 lg:order-none max-w-xl font-bold text-foreground max-sm:mt-[16px] max-sm:text-[2.125rem] max-sm:leading-[1.05] max-sm:tracking-[-0.02em] min-[390px]:max-sm:text-[2.25rem] sm:max-lg:mt-0 sm:max-lg:text-[2rem] sm:max-lg:leading-[1.06] sm:max-lg:tracking-[-0.02em] min-[360px]:sm:max-lg:text-[2.0625rem] min-[390px]:sm:max-lg:text-[2.125rem] lg:mt-3 lg:max-w-2xl lg:text-[clamp(1.875rem,4.5vw,3.25rem)] lg:leading-[1.15] lg:tracking-tight xl:max-w-3xl">
+export function Hero() {
+  const startingPrice = getCalculatorFenceTypesSortedByPrice()[0]?.pricePerMeter15;
+  const action = "inline-flex min-h-13 items-center justify-center gap-2 rounded-xl px-3 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text xl:px-5";
+
+  return (
+    <section aria-labelledby="home-title" className="bg-surface">
+      <div className={`${SECTION_CONTAINER} grid gap-y-4 py-5 sm:gap-y-6 sm:py-8 lg:grid-cols-2 lg:items-center lg:gap-x-9 lg:gap-y-7 lg:py-12 xl:gap-x-14`}>
+        <div className="lg:self-end">
+          <p className="flex items-center gap-1.5 text-[clamp(0.75rem,3.65vw,1rem)] font-medium leading-snug text-[#526059]">
+            <Icon name="pin" className="size-4 text-accent-text sm:size-5" />
+            {CITIES.join(", ")}
+          </p>
+          <h1 id="home-title" className="mt-2 text-[clamp(1.875rem,9.65vw,3.5rem)] font-bold leading-[1.08] tracking-[-0.045em] text-[#12271b] lg:mt-4 lg:text-[clamp(2.85rem,4.5vw,3.75rem)]">
             Заборы под ключ
-            <br />
-            в&nbsp;Архангельске,
-            <br className="sm:hidden" />
-            {" "}
-            Северодвинске
-            <br className="hidden lg:block" />
-            {" "}
-            и&nbsp;Новодвинске
           </h1>
-
-          <p className="order-3 lg:order-none mt-1 max-w-xl text-muted max-sm:mt-4 max-sm:text-[1rem] max-sm:leading-[1.42] sm:max-lg:mt-0.5 sm:max-lg:text-base sm:max-lg:leading-[1.42] sm:text-lg lg:mt-2 lg:text-base lg:leading-snug">
-            Изготовим и установим забор в Архангельске, Северодвинске,
-            Новодвинске и по области. Гарантия 24 месяца. Стоимость известна
-            до начала работ.
+          {startingPrice != null && (
+            <p className="mt-2 flex flex-wrap items-baseline gap-x-2 text-sm text-[#526059] max-[359px]:text-xs lg:mt-3 lg:gap-x-3 lg:text-base">
+              <strong className="text-[clamp(1.125rem,5.25vw,1.5rem)] leading-tight tracking-tight text-accent-text lg:text-[1.875rem]">
+                от {formatPrice(startingPrice)}/м
+              </strong>
+              с материалом и монтажом
+            </p>
+          )}
+          <p className="mt-4 hidden max-w-[32rem] text-lg leading-relaxed text-[#526059] lg:block">
+            Подберём материал, привезём образцы на замер и согласуем полную стоимость до начала работ.
           </p>
-
-          <div className="relative z-10 order-6 max-sm:mt-4 sm:max-lg:mt-0.5 flex flex-col items-stretch lg:order-none lg:mt-6 lg:flex-row lg:items-center lg:gap-3">
-            <ButtonLink href="#calculator" className={HERO_PRIMARY_CTA_CLASS}>
-              Рассчитать стоимость
-            </ButtonLink>
-            <Link
-              href={WORKS_ALL_HREF}
-              className="max-sm:mt-5 sm:max-lg:mt-3 max-lg:block max-lg:py-0 max-lg:text-center max-lg:text-sm max-lg:font-semibold max-lg:text-accent max-lg:transition-colors max-lg:hover:text-accent-hover lg:hidden"
-            >
-              Посмотреть работы →
-            </Link>
-            <ButtonLink
-              href={WORKS_ALL_HREF}
-              variant="secondary"
-              className={`max-lg:!hidden lg:!inline-flex ${HERO_SECONDARY_CTA_CLASS}`}
-            >
-              Посмотреть работы
-            </ButtonLink>
-          </div>
-
-          <ul className="order-7 max-sm:mt-8 max-sm:flex max-sm:flex-col max-sm:gap-3 sm:max-lg:mt-3 sm:max-lg:grid sm:max-lg:grid-cols-2 sm:max-lg:gap-x-3 sm:max-lg:gap-y-0.5 lg:order-none lg:mt-6 lg:flex lg:flex-row lg:items-center">
-            {HERO_BENEFITS.map((benefit, index) => (
-              <li
-                key={benefit}
-                className={`flex items-center max-sm:gap-1.5 max-sm:text-[0.8125rem] max-sm:leading-snug max-sm:text-foreground/85 sm:max-lg:gap-0.5 sm:max-lg:text-[0.8125rem] sm:max-lg:leading-none sm:max-lg:text-foreground/85 lg:text-sm lg:text-[0.9375rem] ${
-                  index === 2
-                    ? "sm:max-lg:col-span-2 sm:max-lg:justify-self-start min-[390px]:sm:max-lg:col-span-1"
-                    : ""
-                }`}
-              >
-                {index > 0 ? (
-                  <span
-                    aria-hidden="true"
-                    className="mx-4 hidden h-1 w-1 shrink-0 rounded-full bg-border lg:block"
-                  />
-                ) : null}
-                <span
-                  aria-hidden="true"
-                  className="shrink-0 font-bold text-accent max-lg:text-xs lg:hidden"
-                >
-                  ✓
-                </span>
-                <span className="lg:hidden">
-                  {HERO_MOBILE_BENEFIT_LABELS[benefit]}
-                </span>
-                <span className="hidden lg:inline">{benefit}</span>
-              </li>
-            ))}
-          </ul>
         </div>
 
-        <div className="order-4 max-sm:mt-5 sm:max-lg:mt-0 lg:order-2">
-          <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
-            <div className="relative aspect-[16/6] overflow-hidden rounded-xl border border-border sm:aspect-[5/4] sm:rounded-2xl lg:aspect-[4/3]">
-              <Image
-                src="/images/hero-fence.jpg"
-                alt="Готовый забор, установленный компанией Заборы Поморья"
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover object-[35%_52%] sm:object-[38%_50%] lg:object-[32%_48%]"
-              />
-            </div>
+        <Link href={WORKS_ALL_HREF} aria-label="Посмотреть наши работы"
+          className="group relative block aspect-[1.89] overflow-hidden rounded-2xl bg-green-light sm:aspect-[2.25] lg:col-start-2 lg:row-span-3 lg:row-start-1 lg:aspect-auto lg:min-h-[390px] lg:self-stretch lg:rounded-3xl xl:min-h-[418px]">
+          <Image
+            src={WORK_IMAGES.metallSvyazist}
+            alt={WORK_IMAGE_ALTS.metallSvyazist}
+            fill
+            preload
+            sizes="(max-width: 1023px) 100vw, (max-width: 1280px) 48vw, 590px"
+            className="object-cover object-[center_57%] motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.03]"
+          />
+          <span className="absolute right-3 bottom-3 inline-flex min-h-10 items-center gap-2 rounded-full bg-white/95 px-4 text-sm font-semibold text-[#152e1e] shadow-sm group-hover:bg-white lg:right-5 lg:bottom-5 lg:min-h-11">
+            <Icon name="gallery" className="size-[18px]" />
+            Наши работы
+          </span>
+        </Link>
 
-            <div className="absolute -bottom-1.5 left-2 rounded-md border border-border bg-surface px-2 py-1 max-lg:-bottom-1.5 max-lg:left-2 sm:-bottom-4 sm:left-4 sm:rounded-xl sm:px-5 sm:py-4 lg:bottom-6 lg:left-6">
-              <p className="text-[1.125rem] font-bold leading-none tracking-tight text-foreground sm:text-xl lg:text-2xl">
-                от 2 400 ₽/м
-              </p>
-              <p className="mt-0.5 text-[0.8125rem] leading-snug text-muted sm:text-sm">
-                с материалом и монтажом
-              </p>
-            </div>
-          </div>
+        <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-[auto_auto] lg:justify-start">
+          <a href="#calculator" className={`${action} bg-[#11783f] text-white hover:bg-[#0b6333]`}>
+            <Icon name="calculator" />
+            Рассчитать стоимость
+          </a>
+          <a href="/konstruktor" className={`${action} border border-[#a2c7ac] bg-white text-[#116a38] hover:bg-green-background`}>
+            <Icon name="camera" />
+            <span>Примерить <span className="lg:max-xl:hidden">забор </span>на фото</span>
+          </a>
         </div>
+
+        <ul className="grid grid-cols-3 divide-x divide-[#e0e8e2] py-1 lg:self-start lg:border-t lg:border-[#e0e8e2] lg:pt-5">
+          {HERO_BENEFITS.map((benefit) => (
+            <li key={benefit} className="flex flex-col items-center justify-center gap-1.5 text-center text-[clamp(0.75rem,3.35vw,0.9375rem)] font-medium leading-tight text-[#34443b] xl:flex-row xl:gap-3 xl:text-left">
+              <Icon name={benefit} className="size-6 text-accent-text xl:size-7" />
+              <span className="max-w-[8em] text-balance">{benefit}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
