@@ -7,20 +7,20 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 import { PlotEstimate } from "./PlotEstimate";
 
 export const metadata = createPageMetadata({
-  title: "Сколько стоит забор на 6, 8 и 10 соток в Архангельске",
+  title: "Сколько стоит забор на 6, 8, 10 и 12 соток в Архангельске",
   description: "Посчитайте длину забора по сторонам участка и сравните цены шести материалов с монтажом. Пример сметы на 50 м профнастила с распашными воротами.",
   path: "/sovety/stoimost-zabora",
 });
 
 export default function Guide() {
   const rate = getPricePerMeter("profnastil", 1.8);
-  const examples = [[20,30],[15,40],[20,40],[25,40]];
+  const examples = [[20,30],[15,40],[20,40],[25,40],[30,40]];
   return <>
     <Header />
     <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6 sm:py-14">
-      <Link href="/" className="font-semibold text-accent-text">← Заборы Поморья</Link>
+      <Link href="/sovety" className="font-semibold text-accent-text">← Советы и расчёты</Link>
       <h1 className="mt-5 max-w-3xl text-3xl font-bold tracking-tight sm:text-5xl">
-        Сколько стоит забор на 6, 8 и 10 соток в Архангельске
+        Сколько стоит забор на 6, 8, 10 и 12 соток в Архангельске
       </h1>
       <p className="mt-5 max-w-3xl text-lg leading-relaxed">
         Два участка по шесть соток могут отличаться по цене ограждения на {formatPrice(10 * rate)}.
@@ -37,6 +37,7 @@ export default function Guide() {
           </div>
         ))}
       </div>
+      <p className="mt-4 max-w-3xl leading-relaxed">У участка в 12 соток размером 30 × 40 м одна сторона длиной 40 м уже может быть закрыта соседским забором. Тогда останется 100 м. По стоимости это столько же, сколько все четыре стороны участка 20 × 30 м.</p>
       <PlotEstimate />
       <h2 className="text-2xl font-bold">Если нужно огородить только две стороны</h2>
       <p className="mt-3 leading-relaxed">Допустим, на участке 20 × 30 м забор уже есть сзади и слева.
@@ -50,6 +51,7 @@ export default function Guide() {
       <div className="mt-6 flex flex-wrap gap-4 font-semibold text-accent-text">
         <Link href="/sovety/zabor-dlya-dachi#compare">Посчитать профлист и сетку на одном участке →</Link>
         <Link href="/sovety/vybor-vorot">Сравнить цены на ворота →</Link>
+        <Link href="/sovety/cena-profnastila">Смета с воротами и отделкой →</Link>
         <Link href="/zabory/profnastil">Цены на профнастил →</Link>
         <a href="/konstruktor">Примерить забор на фото →</a>
         <Link href="/kontakty">Записаться на замер →</Link>

@@ -512,6 +512,7 @@ export const METALLOSHTAKETNIK_PAGE: FencePageContent = {
     title: "Другие варианты заборов",
 
     links: [
+      { label: "Сравнить с профлистом", href: "/sovety/profnastil-ili-evroshtaketnik" },
       { label: "Заборы в Архангельске", href: "/arhangelsk/" },
       { label: "Профнастил", href: "/zabory/profnastil/" },
 

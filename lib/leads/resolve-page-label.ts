@@ -31,6 +31,7 @@ export function resolvePageLabel(pagePath: string): string {
   }
 
   if (normalized === "/sovety/zabor-dlya-dachi") return "Сравнение заборов для дачи";
+  if (normalized === "/sovety/cena-profnastila") return "Смета на профнастил";
   if (normalized === "/sovety/vybor-vorot") return "Сравнение ворот";
   if (normalized === "/sovety/stoimost-zabora") return "Расчёт по сторонам участка";
   if (normalized === "/kontakty") return "Контакты";

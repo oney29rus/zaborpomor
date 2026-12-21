@@ -39,7 +39,7 @@ export function Header({ home = false }: { home?: boolean } = {}) {
 
         <nav
           aria-label="Основная навигация"
-          className="hidden items-center justify-center gap-8 lg:flex"
+          className="hidden items-center justify-center gap-4 lg:flex xl:gap-8"
         >
           {NAV_LINKS.map((link) => (
             <a

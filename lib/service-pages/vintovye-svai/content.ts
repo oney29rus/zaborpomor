@@ -155,6 +155,7 @@ export const VINTOVYE_SVAI_PAGE: ServicePageContent = {
   relatedLinks: {
     title: "Связанные услуги",
     links: [
+      { label: "Забор на влажном грунте", href: "/sovety/zabor-na-vlazhnom-grunte" },
       { label: "Каркас забора", href: "/uslugi/karkas-zabora/" },
       { label: "Профнастил", href: "/zabory/profnastil/" },
       { label: "Металлоштакетник", href: "/zabory/metalloshtaketnik/" },

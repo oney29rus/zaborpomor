@@ -75,6 +75,14 @@ export default function GateGuide() {
           <p className="mt-4 leading-relaxed">Калькулятор берёт {formatPrice(line)} за всю линию и прибавляет {formatPrice(swingExtra)} за распашные ворота или {formatPrice(slidingExtra)} за откатные. Привод Nice добавляет {formatPrice(motor)}. Калитка и дополнительные работы в пример не входят.</p>
           <Link href="/zabory/profnastil#calculator" className="mt-4 inline-flex min-h-12 items-center rounded-xl bg-[#11683b] px-4 py-2 font-semibold text-white">Рассчитать свою длину с воротами →</Link>
         </section>
+        <h2 className="mt-8 text-2xl font-bold tracking-tight">Сколько стоят откатные ворота с автоматикой</h2>
+        <p className="mt-3 max-w-3xl leading-relaxed">Для отдельного заказа ворот шириной 4 м берём от {formatPrice(sliding)} за изготовление и монтаж. С приводом Nice за {formatPrice(motor)} получается от {formatPrice(sliding+motor)}. Если уже стоят ворота и нужен только привод, этот пример не подходит. Сначала нужно проверить, как двигается створка и какой комплект совместим с конструкцией.</p>
+        <p className="mt-3 max-w-3xl leading-relaxed">До заказа уточните, кто подведёт питание к месту установки, сколько пультов входит в комплект и какие устройства безопасности предусмотрены. Попросите показать, как вручную открыть ворота при отключении электричества.</p>
+        <div className="mt-4 flex flex-wrap gap-4 font-semibold text-accent-text">
+          <Link href="/vorota/otkatnye#gate-price">Рассчитать откатные ворота с приводом →</Link>
+          <Link href="/vorota/raspashnye#gate-price">Рассчитать распашные ворота →</Link>
+          <Link href="/sovety">Все советы и расчёты →</Link>
+        </div>
         <h2 className="mt-8 text-2xl font-bold tracking-tight">Что показать замерщику</h2>
         <ol className="mt-3 max-w-3xl list-decimal space-y-3 pl-5 leading-relaxed">
           <li>Сфотографируйте въезд с дороги и из двора. Отметьте парковку, дорожку к дому и место для калитки.</li>
