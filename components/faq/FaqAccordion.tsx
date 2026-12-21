@@ -54,7 +54,7 @@ export function FaqAccordion({ items, defaultOpenId = null }: FaqAccordionProps)
             >
               <div className="overflow-hidden">
                 <p className="pb-4 text-sm leading-relaxed text-muted sm:text-[0.9375rem]">
-                  {item.answer}
+                  {item.answer.trimEnd()}{item.answerLink && " "}
                   {item.answerLink ? (
                     <>
                       <Link

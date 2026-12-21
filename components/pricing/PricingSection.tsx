@@ -1,3 +1,5 @@
+import { getPricePerMeter } from "@/lib/calculator/prices";
+import { formatPrice } from "@/lib/calculator/format";
 import Link from "next/link";
 import { PHONE, PHONE_HREF } from "@/lib/constants";
 import { FEATURED_PRICE_PLANS } from "@/lib/pricing/featured-plans";
@@ -24,9 +26,13 @@ export function PricingSection() {
           <p className={SECTION_LABEL}>Понятные цены</p>
           <h2 className={HOME_SECTION_TITLE}>Сколько стоит забор под ключ</h2>
           <p className={HOME_SECTION_DESC}>
-            Показываем ориентировочные цены с материалом и монтажом. Точная
-            стоимость зависит от длины, высоты, участка и комплектации.
+            Для дачи в Архангельске и области 30 м глухого забора из профнастила высотой 1,8 м
+            обойдутся от {formatPrice(30 * getPricePerMeter("profnastil", 1.8))} с установкой.
+            Ворота и калитку считаем отдельно.
           </p>
+          <Link href="/sovety/zabor-dlya-dachi" className="mt-2 inline-flex min-h-11 items-center font-semibold text-accent-text">
+            Сравнить цены на заборы для дачи →
+          </Link>
         </div>
 
         <div

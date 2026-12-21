@@ -20,6 +20,8 @@ export const STATIC_INDEXABLE_ROUTES = [
   "/konstruktor",
   "/kontakty",
   "/sovety/stoimost-zabora",
+  "/sovety/zabor-dlya-dachi",
+  "/sovety/vybor-vorot",
   "/zabory/profnastil",
   "/zabory/metalloshtaketnik",
   "/zabory/3d-setka",

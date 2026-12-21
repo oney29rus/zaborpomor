@@ -73,7 +73,7 @@ export function buildFaqPageJsonLd(items: FaqItem[]) {
       acceptedAnswer: {
         "@type": "Answer",
         text: item.answerLink
-          ? `${item.answer}${item.answerLink.label}${item.answerLink.after ?? ""}`
+          ? `${item.answer.trimEnd()} ${item.answerLink.label}${item.answerLink.after ?? ""}`
           : item.answer,
       },
     })),

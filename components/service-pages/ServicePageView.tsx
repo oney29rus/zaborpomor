@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { SECTION_CONTAINER } from "@/lib/section-styles";
+import { PileEstimate } from "./PileEstimate";
 import { FinalCtaSection } from "@/components/cta/FinalCtaSection";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
@@ -57,6 +60,16 @@ export function ServicePageView({ content }: ServicePageViewProps) {
         />
         {content.specs ? <SpecsStrip specs={content.specs} /> : null}
         <FencePricingSection pricing={content.pricing} />
+        {content.slug === "vintovye-svai" && <PileEstimate />}
+        {(content.slug === "raspashnye" || content.slug === "otkatnye") && (
+          <div className="bg-[#edf5ee] py-5">
+            <div className={SECTION_CONTAINER}>
+              <Link className="font-semibold text-accent-text" href="/sovety/vybor-vorot">
+                Сравнить распашные и откатные ворота отдельно и вместе с забором →
+              </Link>
+            </div>
+          </div>
+        )}
         <FenceIncludesSection includes={content.includes} />
         {content.variants ? (
           <FenceVariantsSection

@@ -37,9 +37,11 @@ export function PhoneInput({
       onChange("+7 ");
     }
 
+    const input = event.currentTarget;
     requestAnimationFrame(() => {
-      const position = event.currentTarget.value.length;
-      event.currentTarget.setSelectionRange(position, position);
+      if (document.activeElement !== input) return;
+      const position = input.value.length;
+      input.setSelectionRange(position, position);
     });
   };
 
