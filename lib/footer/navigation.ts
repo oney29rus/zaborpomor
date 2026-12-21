@@ -117,6 +117,11 @@ export const FOOTER_CONFIG: FooterConfig = {
         published: true,
       },
       {
+        label: "Советы и расчёты",
+        href: "/sovety",
+        published: true,
+      },
+      {
         label: "Расчёт по размерам участка",
         href: "/sovety/stoimost-zabora",
         published: true,

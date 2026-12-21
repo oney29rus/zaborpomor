@@ -344,6 +344,7 @@ export const PROFNASTIL_PAGE: FencePageContent = {
   relatedFences: {
     title: "Другие варианты заборов",
     links: [
+      { label: "Сметы на 30, 50 и 100 м", href: "/sovety/cena-profnastila" },
       { label: "Заборы в Архангельске", href: "/arhangelsk/" },
       { label: "Металлоштакетник", href: "/zabory/metalloshtaketnik/" },
       { label: "3D-сетка", href: "/zabory/3d-setka/" },

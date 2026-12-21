@@ -19,6 +19,16 @@ export function PlotEstimate() {
     <section id="plot" className="my-8 scroll-mt-24 rounded-2xl bg-[#edf6ef] p-4 sm:p-7">
       <h2 className="text-2xl font-bold tracking-tight">Рассчитайте свой участок</h2>
       <p className="mt-2 text-sm">Введите длины в целых метрах. Снимите галочки со сторон, где забор уже есть. Для прямоугольного участка противоположные стороны равны.</p>
+      <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Примеры размеров">
+        {[[20,30],[20,40],[25,40],[30,40]].map(([a,b]) =>
+          <button key={a+"x"+b} type="button" className="min-h-11 rounded-lg border border-[#bacfc1] bg-white px-3 text-sm font-semibold text-accent-text"
+            onClick={() => {
+              setValues([a,b,a,b].map(String));
+              setInclude([true,true,true,true]);
+              setChosen(null);
+            }}>{a*b/100} соток · {a} × {b} м</button>
+        )}
+      </div>
       <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
         {sides.map((name, i) => (
           <div key={name}>
@@ -60,7 +70,7 @@ export function PlotEstimate() {
           {chosen && chosen !== length ? `Начать новый расчёт на ${length} м` : "Выбрать высоту и ворота →"}
         </button>
       </>}
-      {chosen !== null && <div id="calculator" className="mt-6 scroll-mt-24 focus:outline-none" tabIndex={-1} ref={detail}>
+      {chosen !== null && valid && chosen === length && <div id="calculator" className="mt-6 scroll-mt-24 focus:outline-none" tabIndex={-1} ref={detail}>
         <h3 className="mb-4 text-xl font-bold">Подробный расчёт</h3>
         <CalculatorWidget key={chosen} initialParams={{ length: chosen, height: 1.8 }} />
       </div>}

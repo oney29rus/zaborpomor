@@ -16,6 +16,9 @@ export function getCalculatorCtaHref(pathname: string): string {
   if (pathname === "/sovety/zabor-dlya-dachi") return "#compare";
   if (pathname === "/sovety/vybor-vorot") return "#comparison";
   if (pathname === "/uslugi/vintovye-svai") return "#piles";
+  if (pathname === "/sovety/cena-profnastila") return "#calculator";
+  if (pathname === "/sovety/sravnenie-smet") return "#quotes";
+  if (pathname === "/sovety/profnastil-ili-evroshtaketnik") return "#materials";
   if (pathname === "/sovety/stoimost-zabora") return "#plot";
   if (/^\/(?:(?:severodvinsk|novodvinsk)\/)?vorota\/(otkatnye|raspashnye)\/?$/.test(pathname)) return "#gate-price";
   if (pathname === "/") {
