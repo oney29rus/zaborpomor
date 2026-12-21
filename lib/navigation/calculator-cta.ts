@@ -13,6 +13,7 @@ const CALCULATOR_PATH_PREFIXES = [
  * — иначе → /#calculator.
  */
 export function getCalculatorCtaHref(pathname: string): string {
+  if (/^\/raboty\/[^/]+\/?$/.test(pathname)) return "#project-price";
   if (pathname === "/sovety/zabor-dlya-dachi") return "#compare";
   if (pathname === "/sovety/vybor-vorot") return "#comparison";
   if (pathname === "/uslugi/vintovye-svai") return "#piles";
