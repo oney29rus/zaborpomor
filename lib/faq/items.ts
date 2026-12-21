@@ -1,3 +1,5 @@
+import { getPricePerMeter } from "@/lib/calculator/prices";
+import { formatPrice } from "@/lib/calculator/format";
 import type { FaqSet } from "./types";
 
 export const HOMEPAGE_FAQ: FaqSet = {
@@ -7,7 +9,8 @@ export const HOMEPAGE_FAQ: FaqSet = {
       id: "cost",
       question: "Сколько стоит установить забор под ключ?",
       answer:
-        "Стоимость зависит от типа забора, длины, высоты, ворот, калитки и особенностей участка. Предварительную стоимость можно сразу рассчитать в калькуляторе на сайте, а точную — после уточнения параметров заказа.",
+        `За 50 м забора высотой 1,8 м из сварной сетки получится от ${formatPrice(50 * getPricePerMeter("svarka-setka", 1.8))}, из профнастила — от ${formatPrice(50 * getPricePerMeter("profnastil", 1.8))}. В цену входят материалы и установка. Ворота, калитку и дополнительные работы считаем отдельно. Точную стоимость согласуем после замера.`,
+      answerLink: { href: "/sovety/zabor-dlya-dachi", label: "Сравнить варианты для дачи →" },
     },
     {
       id: "types",
@@ -50,6 +53,7 @@ export const HOMEPAGE_FAQ: FaqSet = {
       question: "Вы устанавливаете ворота и калитки?",
       answer:
         "Да. Устанавливаем калитки, распашные и откатные ворота. Комплектацию можно подобрать вместе с забором.",
+      answerLink: { href: "/sovety/vybor-vorot", label: "Как выбрать ворота для въезда →" },
     },
   ],
 };

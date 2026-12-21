@@ -1,4 +1,6 @@
+import { formatPrice } from "@/lib/calculator/format";
 import {
+  getPricePerMeter,
 
   GATE_AUTOMATION_NICE_PRICE,
 
@@ -340,7 +342,14 @@ export const SEVERODVINSK_PAGE: CityPageContent = {
 
         answer:
 
-          "Стоимость зависит от типа забора, длины, высоты, ворот и условий участка. Ориентировочно — от 2 400 ₽/м с материалом и монтажом для сварной сетки. Точную сумму можно рассчитать в калькуляторе на этой странице.",
+          `Для примера возьмём 30 м без ворот и калитки при высоте 1,8 м. Сварная сетка с монтажом обойдётся от ${formatPrice(30 * getPricePerMeter("svarka-setka", 1.8))}, профлист — от ${formatPrice(30 * getPricePerMeter("profnastil", 1.8))}. Точную сумму уточним после замера.`,
+        answerLink: { href: "/severodvinsk/zabory/profnastil", label: "Сравнить комплектации для 30 м профлиста" },
+      },
+      {
+        id: "welded",
+        question: "Какой сварной забор выбрать для дачи в Северодвинске?",
+        answer: `Для открытой границы участка сравните оцинкованную сетку, сетку с ПВХ и сварные секции 3D. При длине 50 м и высоте 1,5 м ориентиры с установкой составят от ${formatPrice(50 * getPricePerMeter("svarka-setka", 1.5))}, от ${formatPrice(50 * getPricePerMeter("svarka-setka-pvh", 1.5))} и от ${formatPrice(50 * getPricePerMeter("3d-setka", 1.5))} соответственно. Если часть двора нужно закрыть от дороги, на фасаде можно поставить профлист.`,
+        answerLink: { href: "/sovety/zabor-dlya-dachi#compare", label: "Посчитать фасад и сетку вместе" },
 
       },
 

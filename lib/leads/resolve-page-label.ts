@@ -30,6 +30,11 @@ export function resolvePageLabel(pagePath: string): string {
     return "Главная";
   }
 
+  if (normalized === "/sovety/zabor-dlya-dachi") return "Сравнение заборов для дачи";
+  if (normalized === "/sovety/vybor-vorot") return "Сравнение ворот";
+  if (normalized === "/sovety/stoimost-zabora") return "Расчёт по сторонам участка";
+  if (normalized === "/kontakty") return "Контакты";
+
   const segments = normalized.split("/").filter(Boolean);
   const [first, second] = segments;
 

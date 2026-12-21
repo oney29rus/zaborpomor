@@ -48,6 +48,8 @@ export default function Guide() {
       <p className="mt-3 leading-relaxed">В <Link className="text-accent-text underline" href="/raboty/kombinirovannyy-zabor-snt-pomorochka">СНТ «Поморочка»</Link> мы сочетали профлист со штакетником.
         Если хотите такой вариант, замерьте фасад и боковые стороны отдельно. Для каждой части можно подобрать свой материал.</p>
       <div className="mt-6 flex flex-wrap gap-4 font-semibold text-accent-text">
+        <Link href="/sovety/zabor-dlya-dachi#compare">Посчитать профлист и сетку на одном участке →</Link>
+        <Link href="/sovety/vybor-vorot">Сравнить цены на ворота →</Link>
         <Link href="/zabory/profnastil">Цены на профнастил →</Link>
         <a href="/konstruktor">Примерить забор на фото →</a>
         <Link href="/kontakty">Записаться на замер →</Link>

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { formatPrice } from "@/lib/calculator/format";
-import { getPricePerMeter, METALLOSHTAKETNIK_GAP_2CM_SURCHARGE_PER_METER, SLIDING_GATE_CALCULATOR_SURCHARGE } from "@/lib/calculator/prices";
+import { PROFNASTIL_DOUBLE_SIDED_SURCHARGE_PER_METER, PROFNASTIL_P_PLANK_SURCHARGE_PER_METER, getPricePerMeter, METALLOSHTAKETNIK_GAP_2CM_SURCHARGE_PER_METER, SLIDING_GATE_CALCULATOR_SURCHARGE } from "@/lib/calculator/prices";
 import { SECTION_CONTAINER } from "@/lib/section-styles";
 import { normalizeInternalPath } from "@/lib/urls";
 import type { FenceTypeId } from "@/lib/calculator/types";
@@ -17,6 +17,18 @@ type Example = {
 };
 
 const examples: Record<string, Example> = {
+  "/severodvinsk/zabory/profnastil": {
+    title: "Профлист на 30 м в Северодвинске",
+    intro: "В СНТ «Север» мы поставили 30 м графитового профлиста высотой 1,8 м. На такой же длине сравним стоимость базового варианта, окраски с обеих сторон и верхней планки.",
+    length: 30, height: 1.8,
+    rows: [
+      ["Базовый вариант", "profnastil"],
+      ["Двусторонняя окраска", "profnastil", 30 * PROFNASTIL_DOUBLE_SIDED_SURCHARGE_PER_METER],
+      ["Двусторонняя окраска и П-планка", "profnastil", 30 * (PROFNASTIL_DOUBLE_SIDED_SURCHARGE_PER_METER + PROFNASTIL_P_PLANK_SURCHARGE_PER_METER)],
+    ],
+    note: "Если во двор выходит обратная сторона листа, сравните образцы с односторонним и двусторонним покрытием. П-планка закрывает верхнюю кромку. Ворота и декоративная имитация кирпичных столбов с фото в примеры не входят.",
+    link: "/raboty/profnastil-snt-sever", action: "Посмотреть графитовый забор в СНТ «Север»",
+  },
   "/severodvinsk/zabory/metalloshtaketnik": {
     title: "Сколько стоят 42 м штакетника с воротами",
     intro: "В СНТ «Двина» мы поставили 42 м шахматки с откатными воротами. Возьмём такую же длину линии и сравним три варианта при высоте 1,8 м.",

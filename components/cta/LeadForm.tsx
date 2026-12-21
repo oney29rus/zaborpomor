@@ -6,12 +6,14 @@ import { PhoneInput } from "@/components/leads/PhoneInput";
 import { PrivacyConsent } from "@/components/leads/PrivacyConsent";
 import { trackEvent } from "@/lib/analytics/track";
 import { enrichLeadSubmissionPayload } from "@/lib/leads/client-context";
+import type { CalculatorLeadData } from "@/lib/leads/types";
 import { submitLead } from "@/lib/leads/submit-lead";
 import { isCompletePhone } from "@/lib/phone/mask";
 
 type LeadFormProps = {
   className?: string;
   submitLabel?: string;
+  calculator?: CalculatorLeadData;
 };
 
 const inputClassName =
@@ -19,9 +21,11 @@ const inputClassName =
 
 export function LeadForm({
   className = "",
+  calculator,
   submitLabel = "Получить расчёт",
 }: LeadFormProps) {
   const pathname = usePathname();
+  const source = calculator ? "calculator" : "cta";
   const [phone, setPhone] = useState("");
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -53,8 +57,9 @@ export function LeadForm({
 
     const response = await submitLead(
       enrichLeadSubmissionPayload({
-        source: "cta",
+        source,
         phone,
+        calculator,
         pagePath: pathname,
         pageUrl,
       }),
@@ -68,7 +73,7 @@ export function LeadForm({
     }
 
     trackEvent("lead_success", {
-      source: "cta",
+      source,
       pagePath: pathname,
     });
 

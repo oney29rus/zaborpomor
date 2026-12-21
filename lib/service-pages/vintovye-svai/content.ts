@@ -1,3 +1,4 @@
+import { formatPrice } from "@/lib/calculator/format";
 import { HERO_BENEFITS } from "@/lib/constants";
 import { SERVICE_PAGE_GEO } from "@/lib/service-pages/shared-geo";
 import type { ServicePageContent } from "@/lib/service-pages/types";
@@ -16,9 +17,9 @@ export const VINTOVYE_SVAI_PAGE: ServicePageContent = {
   slug: "vintovye-svai",
   seo: {
     title:
-      "Винтовые сваи под забор в Архангельске — установка | Заборы Поморья",
+      "Винтовые сваи под забор в Архангельске — цена с монтажом | Заборы Поморья",
     description:
-      "Установка винтовых свай под забор в Архангельске и области. Диаметр 57 или 76 мм, длина 2–3 м — от 5 000 ₽/шт. с материалом и работой.",
+      `Установка винтовых свай под забор в Архангельске и области от ${formatPrice(SCREW_PILE_PRICE_FROM)} за штуку. Рассчитайте стоимость свай диаметром 57 и 76 мм с монтажом.`,
     canonicalPath: CANONICAL_PATH,
   },
   breadcrumbs: [
@@ -30,11 +31,11 @@ export const VINTOVYE_SVAI_PAGE: ServicePageContent = {
     label: "ВИНТОВЫЕ СВАИ",
     title: "Винтовые сваи под забор\nв Архангельске",
     description:
-      "Установим винтовые сваи под каркас будущего забора. Комплект с материалом и работой — от 5 000 ₽ за одну сваю.",
+      `Установим винтовые сваи под каркас будущего забора. Комплект с материалом и работой — от ${formatPrice(SCREW_PILE_PRICE_FROM)} за одну сваю.`,
     priceLabel: `от ${formatServicePricePerUnit(SCREW_PILE_PRICE_FROM, "piece")}`,
     priceCaption: "материал и установка одной сваи",
     primaryCtaLabel: "Рассчитать сваи для забора",
-    primaryCtaHref: "#request",
+    primaryCtaHref: "#piles",
     secondaryCtaLabel: "Посмотреть работы",
     secondaryCtaHref: "#vintovye-svai-works",
     benefits: HERO_BENEFITS,
@@ -65,7 +66,7 @@ export const VINTOVYE_SVAI_PAGE: ServicePageContent = {
     disclaimer:
       "Цена зависит от диаметра, длины сваи и количества. Точную стоимость рассчитаем после уточнения параметров участка.",
     ctaLabel: "Рассчитать сваи для забора",
-    ctaHref: "#request",
+    ctaHref: "#piles",
     priceIncludes: {
       title: "В стоимость одной установленной сваи входит",
       items: [
