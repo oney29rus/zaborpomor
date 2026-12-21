@@ -87,7 +87,7 @@ export function getWorkProjectSpecs(project: WorkProject): WorkProjectSpecItem[]
   }
 
   if (project.priceLabel) {
-    items.push({ label: "Стоимость за метр", value: project.priceLabel });
+    items.push({ label: "На момент работ", value: project.priceLabel });
   }
 
   if (project.duration) {

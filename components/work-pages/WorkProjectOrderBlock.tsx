@@ -1,4 +1,8 @@
 import Link from "next/link";
+import { CalculatorWidget } from "@/components/calculator/CalculatorWidget";
+import { getFencePageCalculatorConfig } from "@/lib/calculator/config";
+import { getProjectEstimate } from "@/lib/works/project-estimate";
+import { formatHeightValue } from "@/lib/calculator/format";
 import { getFenceCalculatorHref } from "@/lib/works/fence-routes";
 import type { WorkProject } from "@/lib/works/types";
 
@@ -7,6 +11,37 @@ type WorkProjectOrderBlockProps = {
 };
 
 export function WorkProjectOrderBlock({ project }: WorkProjectOrderBlockProps) {
+  const estimate = getProjectEstimate(project);
+  if (estimate) {
+    const { params, notes } = estimate;
+    const guide = params.fenceType === "metalloshtaketnik"
+      ? { href: "/sovety/profnastil-ili-evroshtaketnik", label: "Сравнить штакетник и профлист" }
+      : { href: "/sovety/zabor-dlya-dachi#compare", label: "Посчитать сетку с фасадом из профлиста" };
+    return (
+      <section className="min-w-0">
+        <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">
+          Сколько стоит похожий забор сегодня
+        </h2>
+        <p className="mt-3 max-w-3xl leading-relaxed">
+          Для начала взяли {params.length} м, как на объекте, и высоту {formatHeightValue(params.height)} м.
+          Измените параметры под свой участок. Стоимость включает материал и монтаж по текущим тарифам.
+          Калитка и индивидуальная отделка в начальный расчёт не входят.
+        </p>
+        {notes.length > 0 && (
+          <div className="my-4 max-w-3xl space-y-1 rounded-xl bg-[#edf6ef] p-4 text-sm leading-relaxed">
+            {notes.map(note => <p key={note}>{note}</p>)}
+          </div>
+        )}
+        <div className="mt-5">
+          <CalculatorWidget config={getFencePageCalculatorConfig(params.fenceType)} initialParams={params} />
+        </div>
+        <div className="mt-4 flex flex-wrap gap-x-7 gap-y-3 font-semibold text-accent-text">
+          <Link href={getFenceCalculatorHref(project)}>Все варианты монтажа и цены →</Link>
+          <Link href={guide.href}>{guide.label} →</Link>
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="rounded-2xl border border-border bg-surface p-5 sm:p-6">
       <h2 className="text-lg font-bold tracking-tight text-foreground sm:text-xl">

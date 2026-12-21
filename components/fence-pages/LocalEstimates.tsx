@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getWorkProjectBySlug } from "@/lib/works/projects";
 import { MONTAZH_IZ_MATERIALA_HREF, MONTAZH_IZ_MATERIALA_RANGE_LABEL } from "@/lib/services/mount-only";
 import { formatPrice } from "@/lib/calculator/format";
 import { PROFNASTIL_DOUBLE_SIDED_SURCHARGE_PER_METER, PROFNASTIL_P_PLANK_SURCHARGE_PER_METER, getPricePerMeter, METALLOSHTAKETNIK_GAP_2CM_SURCHARGE_PER_METER, SLIDING_GATE_CALCULATOR_SURCHARGE } from "@/lib/calculator/prices";
@@ -15,6 +16,7 @@ type Example = {
   note: string;
   link: string;
   action: string;
+  projects?: [string, string][];
 };
 
 const examples: Record<string, Example> = {
@@ -55,6 +57,10 @@ const examples: Record<string, Example> = {
     link: "/raboty/profnastil-snt-sever", action: "Посмотреть графитовый забор в СНТ «Север»",
   },
   "/severodvinsk/zabory/metalloshtaketnik": {
+    projects: [
+      ["metalloshtaketnik-shahmatka-snt-dvina", "Шахматка с откатными воротами"],
+      ["metalloshtaketnik-shahmatka-snt-uyma", "Два ряда планок и откатные ворота, ещё 12 м ограждения"],
+    ],
     title: "Сколько стоят 42 м штакетника с воротами",
     intro: "В СНТ «Двина» мы поставили 42 м шахматки с откатными воротами. Возьмём такую же длину линии и сравним три варианта при высоте 1,8 м.",
     length: 42, height: 1.8,
@@ -67,6 +73,10 @@ const examples: Record<string, Example> = {
     link: "/severodvinsk/vorota/otkatnye", action: "Откатные ворота в Северодвинске",
   },
   "/novodvinsk/zabory/metalloshtaketnik": {
+    projects: [
+      ["metalloshtaketnik-snt-avtomobilist", "Графитовый штакетник высотой 1,8 м"],
+      ["metalloshtaketnik-shahmatka-snt-nadezhda", "Шахматка цвета шоколада с откатными воротами"],
+    ],
     title: "Как зазор меняет цену 30 м забора",
     intro: "В СНТ «Автомобилист» мы установили 30 м графитового штакетника высотой 1,8 м. Сравните три способа заполнения для такой же длины без ворот.",
     length: 30, height: 1.8,
@@ -76,9 +86,14 @@ const examples: Record<string, Example> = {
       ["Шахматка в два ряда", "shtaketnik-shahmatka"],
     ],
     note: `При зазоре 2 см планок нужно больше. Доплата за 30 м составит ${formatPrice(30 * METALLOSHTAKETNIK_GAP_2CM_SURCHARGE_PER_METER)}. У шахматки планки второго ряда перекрывают просветы первого.`,
-    link: "/raboty/metalloshtaketnik-shahmatka-snt-nadezhda", action: "Посмотреть шахматку в СНТ «Надежда»",
+    link: "/sovety/profnastil-ili-evroshtaketnik#materials", action: "Сравнить с профлистом на своей длине",
   },
   "/zabory/svarnaya-setka": {
+    projects: [
+      ["setka-ocink", "Оцинкованная сетка высотой 1,5 м"],
+      ["setka-pvh-25", "Сетка с ПВХ-покрытием той же высоты"],
+      ["3d-ilma", "Жёсткие панели 3D высотой 1,5 м"],
+    ],
     title: "Какую сетку выбрать на 50 м",
     intro: "В Заостровье мы за два дня установили 50 м оцинкованной сетки высотой 1,5 м. Вот сколько при таких размерах стоят разные варианты ограждения без ворот.",
     length: 50, height: 1.5,
@@ -88,7 +103,7 @@ const examples: Record<string, Example> = {
       ["Секции 3D", "3d-setka"],
     ],
     note: "Оцинкованная сетка подойдёт, если важно сохранить свет и сократить расходы. Для цветного ограждения сравните полимерное покрытие и готовые панели 3D с рёбрами жёсткости.",
-    link: "/raboty/setka-ocink", action: "Посмотреть ограждение в Заостровье",
+    link: "/sovety/zabor-dlya-dachi#compare", action: "Рассчитать сетку вдоль участка и сплошной фасад",
   },
 };
 
@@ -116,6 +131,24 @@ export function LocalEstimates({ path }: { path: string }) {
           <p className="mt-3 max-w-3xl text-sm leading-relaxed">
             Уже купили материал? <Link className="font-semibold text-accent-text underline" href={MONTAZH_IZ_MATERIALA_HREF}>Только монтаж из вашего материала</Link> — ориентировочно {MONTAZH_IZ_MATERIALA_RANGE_LABEL}. Список работ уточним на замере.
           </p>
+        )}
+        {example.projects && (
+          <div className="mt-6 border-t border-[#d1dfd4] pt-4">
+            <h3 className="text-lg font-bold">Рассчитать по примеру из наших работ</h3>
+            <p className="mt-1 text-sm leading-relaxed">Выберите объект. В калькуляторе можно изменить длину и комплектацию.</p>
+            <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+              {example.projects.map(([slug, label]) => {
+                const project = getWorkProjectBySlug(slug);
+                if (!project) return null;
+                return <Link key={slug} href={`/raboty/${slug}#project-price`}
+                  className="rounded-xl border border-[#dce8de] bg-white p-4 hover:border-accent sm:flex-1">
+                  <span className="block text-sm font-semibold text-accent-text">{project.location} · {project.length} м →</span>
+                  <span className="mt-1 block text-sm">{label}</span>
+                  <span className="mt-1 block text-xs text-muted">Срок на объекте — {project.duration}</span>
+                </Link>;
+              })}
+            </div>
+          </div>
         )}
         <Link className="mt-4 inline-block font-semibold text-accent-text" href={example.link}>{example.action} →</Link>
       </div>

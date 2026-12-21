@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { getProjectEstimate } from "@/lib/works/project-estimate";
 import { PROJECT_NOTES } from "@/lib/works/project-notes";
 import { getGeoPageLink } from "@/lib/works/geo-mapping";
 import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
@@ -35,6 +36,7 @@ export function WorkProjectView({ project }: WorkProjectViewProps) {
     { label: project.title, href: workProjectPath(project.slug) },
   ];
 
+  const canEstimate = Boolean(getProjectEstimate(project));
   const geo = getGeoPageLink(project);
   const specs = getWorkProjectSpecs(project);
   const narrative = buildWorkProjectNarrative(project);
@@ -81,6 +83,16 @@ export function WorkProjectView({ project }: WorkProjectViewProps) {
                       </dd>
                     </div>
                   ))}
+                  {canEstimate && (
+                    <div>
+                      <dt className="sr-only">Расчёт для вашего участка</dt>
+                      <dd>
+                        <a href="#project-price" className="mt-1 inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-[#11683b] px-3 py-2 text-center font-semibold text-white">
+                          Посчитать на своей длине ↓
+                        </a>
+                      </dd>
+                    </div>
+                  )}
                 </dl>
               ) : null}
             </div>
@@ -128,8 +140,8 @@ export function WorkProjectView({ project }: WorkProjectViewProps) {
           </div>
         </section>
 
-        <section className={`bg-background ${FENCE_SECTION_PY}`}>
-          <div className={`${SECTION_CONTAINER} max-w-3xl min-w-0`}>
+        <section id="project-price" className={`scroll-mt-20 bg-background ${FENCE_SECTION_PY}`}>
+          <div className={`${SECTION_CONTAINER} min-w-0`}>
             <WorkProjectOrderBlock project={project} />
           </div>
         </section>
