@@ -22,7 +22,7 @@ import {
   buildFaqPageJsonLd,
 } from "@/lib/seo/json-ld";
 import { publicImageExists } from "@/lib/services/images";
-import { GateAutomationSection } from "./GateAutomationSection";
+import { GateEstimate } from "./GateEstimate";
 import { ServiceWorksSection } from "./ServiceWorksSection";
 
 type ServicePageViewProps = {
@@ -38,8 +38,10 @@ export function ServicePageView({ content }: ServicePageViewProps) {
   );
   const faqJsonLd = buildFaqPageJsonLd(content.faq.items);
 
+  const isGate = content.slug === "otkatnye" || content.slug === "raspashnye";
   const hero = {
     ...content.hero,
+    primaryCtaHref: isGate ? "#gate-price" : content.hero.primaryCtaHref,
     image:
       content.hero.image && publicImageExists(content.hero.image)
         ? content.hero.image
@@ -59,9 +61,11 @@ export function ServicePageView({ content }: ServicePageViewProps) {
           hero={hero}
         />
         {content.specs ? <SpecsStrip specs={content.specs} /> : null}
-        <FencePricingSection pricing={content.pricing} />
+        {isGate ? (
+          <GateEstimate sliding={content.slug === "otkatnye"} automation={content.automation} />
+        ) : <FencePricingSection pricing={content.pricing} />}
         {content.slug === "vintovye-svai" && <PileEstimate />}
-        {(content.slug === "raspashnye" || content.slug === "otkatnye") && (
+        {isGate && (
           <div className="bg-[#edf5ee] py-5">
             <div className={SECTION_CONTAINER}>
               <Link className="font-semibold text-accent-text" href="/sovety/vybor-vorot">
@@ -83,9 +87,6 @@ export function ServicePageView({ content }: ServicePageViewProps) {
             points={content.features.points}
             className="bg-background"
           />
-        ) : null}
-        {content.automation ? (
-          <GateAutomationSection automation={content.automation} />
         ) : null}
         <ServiceWorksSection
           title={content.works.title}

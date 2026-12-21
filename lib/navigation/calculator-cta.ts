@@ -17,7 +17,7 @@ export function getCalculatorCtaHref(pathname: string): string {
   if (pathname === "/sovety/vybor-vorot") return "#comparison";
   if (pathname === "/uslugi/vintovye-svai") return "#piles";
   if (pathname === "/sovety/stoimost-zabora") return "#plot";
-  if (/^\/(severodvinsk|novodvinsk)\/vorota\//.test(pathname)) return "#request";
+  if (/^\/(?:(?:severodvinsk|novodvinsk)\/)?vorota\/(otkatnye|raspashnye)\/?$/.test(pathname)) return "#gate-price";
   if (pathname === "/") {
     return "#calculator";
   }

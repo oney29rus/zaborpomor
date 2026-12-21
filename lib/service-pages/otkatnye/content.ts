@@ -17,7 +17,7 @@ export const OTKATNYE_VOROTA_PAGE: ServicePageContent = {
     title:
       "Откатные ворота в Архангельске — цена с установкой | Заборы Поморья",
     description:
-      "Изготовление и установка откатных ворот в Архангельске. Ворота под ключ с автоматикой или без. Рассчитаем стоимость под ваш проём.",
+      `Откатные ворота 4 м с установкой в Архангельске от ${formatServicePrice(SLIDING_GATE_PRICE)}, с автоматикой Nice от ${formatServicePrice(SLIDING_GATE_PRICE + GATE_AUTOMATION_NICE_PRICE)}. Рассчитайте цену отдельно или с забором.`,
     canonicalPath: CANONICAL_PATH,
   },
   breadcrumbs: [
