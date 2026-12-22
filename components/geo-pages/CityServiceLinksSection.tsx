@@ -3,7 +3,6 @@ import {
   FENCE_SECTION_PY,
   SECTION_CONTAINER,
   SECTION_CONTENT_MT,
-  SECTION_LINK,
   SECTION_TITLE,
 } from "@/lib/section-styles";
 
@@ -48,8 +47,8 @@ export function CityServiceLinksSection({
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">
                   {link.description}
                 </p>
-                <span className={`mt-3 text-sm ${SECTION_LINK}`}>
-                  Подробнее →
+                <span className="zp-more mt-4">
+                  Подробнее
                 </span>
               </InternalLink>
             </li>

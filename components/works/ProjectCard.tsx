@@ -83,9 +83,9 @@ export function ProjectCard({
           {linkToDetail ? (
             <InternalLink
               href={href}
-              className="zp-detail mt-3"
+              className="zp-more mt-3"
             >
-              Подробнее →
+              Подробнее
             </InternalLink>
           ) : null}
         </div>
@@ -202,9 +202,9 @@ export function ProjectCard({
                 {linkToDetail ? (
                   <InternalLink
                     href={href}
-                    className="zp-detail mt-3"
+                    className="zp-more mt-3"
                   >
-                    Подробнее →
+                    Подробнее
                   </InternalLink>
                 ) : null}
               </div>
@@ -219,9 +219,9 @@ export function ProjectCard({
         {!useAlignedLayout && linkToDetail ? (
           <InternalLink
             href={href}
-            className="zp-detail mt-3"
+            className="zp-more mt-3"
           >
-            {detailed ? "Подробнее →" : "Смотреть объект →"}
+            {detailed ? "Подробнее" : "Смотреть объект"}
           </InternalLink>
         ) : null}
       </div>

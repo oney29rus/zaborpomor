@@ -8,11 +8,18 @@ import {
 } from "@/lib/section-styles";
 
 function pointArt(title: string): Illustration | undefined {
+  if (/от взглядов|степень закрытости/i.test(title)) return "privacy";
+  if (/цвет|зелёный вид/i.test(title)) return "colors";
+  if (/фасад|дач|домами/i.test(title)) return "house";
+  if (/покрас|покрыти|жёсткость|прочное/i.test(title)) return "shield";
+  if (/продува|затеняет|открытым|сплошную стену/i.test(title)) return "wind";
+  if (/зазор|заполнение|внешний вид|сторон|лаги|практичный/i.test(title)) return "fence";
+  if (/сваях|перепад/i.test(title)) return "soil";
   if (/гаранти/i.test(title)) return "shield";
-  if (/производств/i.test(title)) return "factory";
+  if (/производств|изготовлен/i.test(title)) return "factory";
   if (/замер/i.test(title)) return "measure";
-  if (/цена|стоимост/i.test(title)) return "estimate";
-  if (/монтаж|бригад/i.test(title)) return "crew";
+  if (/ценов|цена|стоимост/i.test(title)) return "estimate";
+  if (/монтаж|бригад|установка/i.test(title)) return "crew";
   if (/грунт|регион/i.test(title)) return "soil";
   if (/объект|ворота/i.test(title)) return "done";
 }

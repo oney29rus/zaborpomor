@@ -41,9 +41,9 @@ export function FenceTypeCard({ item }: { item: FenceCatalogItem }) {
         <Link
           href={item.href}
           aria-label={`Подробнее — ${item.title}`}
-          className="mt-1 flex min-h-11 items-center justify-center gap-1.5 text-sm font-semibold text-[#116a38] hover:underline"
+          className="zp-more zp-more-outline mt-3"
         >
-          Подробнее <span aria-hidden="true">→</span>
+          Подробнее
         </Link>
       </div>
     </article>
