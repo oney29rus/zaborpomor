@@ -1,7 +1,5 @@
 import Link from "next/link";
 import {
-  HOME_SECTION_CONTENT_MT,
-  HOME_SECTION_DESC,
   HOME_SECTION_PY,
   HOME_SECTION_TITLE,
 } from "@/lib/homepage/mobile-styles";
@@ -19,9 +17,6 @@ export function ProcessSection() {
           <div className="max-w-2xl">
             <p className={SECTION_LABEL}>Как мы работаем</p>
             <h2 className={HOME_SECTION_TITLE}>От заявки до готового забора</h2>
-            <p className={HOME_SECTION_DESC}>
-              Берём весь процесс на себя — вам остаётся принять готовую работу.
-            </p>
           </div>
 
           <Link
@@ -32,8 +27,8 @@ export function ProcessSection() {
           </Link>
         </div>
 
-        <div className={HOME_SECTION_CONTENT_MT}>
-          <ProcessTimeline compactMobile />
+        <div className="mt-5 sm:mt-7">
+          <ProcessTimeline />
         </div>
       </div>
     </section>

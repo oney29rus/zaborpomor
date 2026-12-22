@@ -1,3 +1,5 @@
+import { SpotArt } from "@/components/ui/SpotArt";
+import { stepArt } from "@/components/process/ProcessStepItem";
 import type { FencePageIncludes } from "@/lib/fence-pages/types";
 import {
   FENCE_SECTION_PY,
@@ -45,14 +47,9 @@ export function FenceIncludesSection({ includes }: FenceIncludesSectionProps) {
           className={`${SECTION_CONTENT_MT} grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-4`}
         >
           {includes.steps.map((step) => (
-            <li key={step.step} className="flex gap-3">
-              <span
-                aria-hidden="true"
-                className="shrink-0 text-xs font-semibold tabular-nums tracking-[0.12em] text-accent"
-              >
-                {step.step}
-              </span>
-              <div className="min-w-0">
+            <li key={step.step} className="flex items-start gap-3">
+              <SpotArt name={stepArt(step.title)} small />
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <h3 className="text-base font-semibold text-foreground">
                   {step.title}
                 </h3>

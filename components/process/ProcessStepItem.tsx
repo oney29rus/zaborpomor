@@ -1,67 +1,33 @@
-import type { ProcessStep as ProcessStepType } from "@/lib/process/steps";
+import { SpotArt, type Illustration } from "@/components/ui/SpotArt";
+import type { FencePageProcessStep } from "@/lib/fence-pages/types";
 
-type ProcessStepProps = {
-  step: ProcessStepType;
-  variant?: "horizontal" | "vertical" | "responsive";
-  compactMobile?: boolean;
-};
+export function stepArt(title: string): Illustration {
+  if (/заявк/i.test(title)) return "request";
+  if (/расч[её]т/i.test(title)) return "estimate";
+  if (/замер|разметк/i.test(title)) return "measure";
+  if (/при[её]мк|^готов/i.test(title)) return "done";
+  if (/изготовлен/i.test(title)) return "factory";
+  if (/монтаж/i.test(title)) return "crew";
+  if (/креп/i.test(title)) return "fastener";
+  if (/свай|столб|лаг/i.test(title)) return "soil";
+  return "supply";
+}
 
-export function ProcessStepItem({
-  step,
-  variant = "horizontal",
-  compactMobile = false,
-}: ProcessStepProps) {
-  const isHighlighted = step.highlighted;
-  const isCompactVertical = variant === "vertical" && compactMobile;
-  const isResponsive = variant === "responsive";
-
+export function ProcessStepItem({ step }: { step: FencePageProcessStep }) {
+  const art = stepArt(step.title);
+  const done = art === "done";
   return (
-    <article
-      className={
-        variant === "horizontal" || isResponsive ? "min-w-0 lg:flex-1" : ""
-      }
-    >
-      <div className="flex items-center gap-1.5">
-        <span
-          className={`text-xs font-semibold tracking-[0.12em] lg:text-sm ${
-            isHighlighted ? "text-accent" : "text-accent/80"
-          }`}
-        >
+    <li className={`flex items-center gap-4 rounded-2xl border p-3.5 shadow-[0_2px_5px_#183c240a] sm:p-4 ${done ? "border-[#b1dcc0] bg-[#eaf7ee]" : "border-[#dfeae3] bg-white"}`}>
+      <div className="relative shrink-0">
+        <SpotArt name={art} small />
+        <span className="absolute -top-1.5 -left-1.5 grid size-5 place-items-center rounded-full bg-[#116b3a] text-[0.6875rem] font-bold text-white ring-2 ring-white">
           {step.step}
         </span>
-        {variant === "horizontal" || isResponsive ? (
-          <span
-            aria-hidden="true"
-            className={`hidden h-1.5 w-1.5 rounded-full lg:inline-block ${
-              isHighlighted ? "bg-accent" : "bg-border"
-            }`}
-          />
-        ) : null}
       </div>
-
-      <h3
-        className={`font-bold leading-snug ${
-          isResponsive
-            ? "mt-0.5 text-sm lg:mt-2.5 lg:text-[0.9375rem]"
-            : isCompactVertical
-              ? "mt-0.5 text-sm"
-              : "mt-2 text-base lg:mt-2.5 lg:text-[0.9375rem]"
-        } ${isHighlighted ? "text-accent" : "text-foreground"}`}
-      >
-        {step.title}
-      </h3>
-
-      <p
-        className={`leading-snug text-muted lg:mt-1 lg:text-[0.8125rem] lg:leading-snug ${
-          isResponsive
-            ? "mt-0.5 line-clamp-2 text-xs lg:line-clamp-none lg:text-sm"
-            : isCompactVertical
-              ? "mt-0.5 line-clamp-2 text-xs"
-              : "mt-1.5 text-sm lg:mt-1"
-        }`}
-      >
-        {step.description}
-      </p>
-    </article>
+      <div className="min-w-0 [overflow-wrap:anywhere]">
+        <h3 className={`font-bold leading-snug tracking-tight ${done ? "text-[#105d33]" : "text-[#12271b]"}`}>{step.title}</h3>
+        {step.description && <p className="mt-1 text-sm leading-snug text-[#485b50]">{step.description}</p>}
+      </div>
+    </li>
   );
 }
