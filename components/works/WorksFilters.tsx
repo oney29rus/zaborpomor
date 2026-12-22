@@ -20,9 +20,9 @@ export function WorksFilters({ active, onChange }: WorksFiltersProps) {
             type="button"
             aria-pressed={isActive}
             onClick={() => onChange(filter.id)}
-            className={`inline-flex min-h-10 items-center rounded-lg border px-4 py-2 text-sm font-semibold transition-colors ${
+            className={`inline-flex min-h-11 items-center rounded-lg border px-4 py-2 text-sm font-semibold transition-colors ${
               isActive
-                ? "border-accent bg-accent/[0.04] text-accent"
+                ? "border-[#11783f] bg-[#11783f] text-white"
                 : "border-border bg-surface text-foreground hover:border-muted"
             }`}
           >

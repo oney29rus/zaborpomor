@@ -118,20 +118,20 @@ export function LeadForm({
         </p>
       ) : null}
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="mt-4 inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-accent px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-70"
-      >
-        {isSubmitting ? "Отправляем…" : submitLabel}
-      </button>
-
       <PrivacyConsent
         id="lead-privacy"
         checked={privacyAccepted}
         onChange={setPrivacyAccepted}
         className="mt-3"
       />
+
+      <button
+        type="submit"
+        disabled={isSubmitting}
+        className="mt-4 inline-flex min-h-12 w-full items-center justify-center zp-action px-3 py-3 text-base font-semibold text-white transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-70"
+      >
+        {isSubmitting ? "Отправляем…" : submitLabel}
+      </button>
     </form>
   );
 }

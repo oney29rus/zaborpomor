@@ -42,7 +42,7 @@ export function CityWorksSection({
 
           {allWorksHref ? (
             <div className="mt-6">
-              <Link href={allWorksHref} className={SECTION_LINK}>
+              <Link href={allWorksHref} className={`zp-detail ${SECTION_LINK}`}>
                 Смотреть все работы →
               </Link>
             </div>

@@ -15,18 +15,18 @@ export function Breadcrumbs({ items }: BreadcrumbsProps) {
           return (
             <li key={`${item.href}-${item.label}`} className="flex items-center gap-2">
               {index > 0 ? (
-                <span aria-hidden="true" className="text-border">
+                <span aria-hidden="true" className="text-muted">
                   →
                 </span>
               ) : null}
               {isLast ? (
-                <span aria-current="page" className="text-foreground/80">
+                <span aria-current="page" className="min-w-0 [overflow-wrap:anywhere] text-foreground/80">
                   {item.label}
                 </span>
               ) : (
                 <InternalLink
                   href={item.href}
-                  className="transition-colors hover:text-accent"
+                  className="inline-flex min-h-10 items-center text-[#43604d] transition-colors hover:text-accent"
                 >
                   {item.label}
                 </InternalLink>

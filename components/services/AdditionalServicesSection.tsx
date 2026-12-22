@@ -52,14 +52,14 @@ export function AdditionalServicesSection({
         <div
           className={
             compactMobile
-              ? `${contentMtClassName} grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-6 lg:gap-4`
+              ? `${contentMtClassName} grid grid-cols-2 gap-x-3 gap-y-5 sm:gap-5 lg:grid-cols-6 lg:gap-4`
               : `${contentMtClassName} grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-6 lg:gap-4`
           }
         >
           {ADDITIONAL_SERVICES.map((service, index) => (
             <div
               key={service.id}
-              className={`lg:col-span-2 ${index === 3 ? "lg:col-start-2" : ""}`}
+              className={`flex flex-col lg:col-span-2 ${compactMobile && index === ADDITIONAL_SERVICES.length - 1 && ADDITIONAL_SERVICES.length % 2 ? "max-lg:col-span-2 max-lg:[&_article]:grid max-lg:[&_article]:grid-cols-2 max-lg:[&_article]:items-center max-lg:[&_article]:gap-3 max-lg:[&_article>div]:mt-0" : ""} ${index === 3 ? "lg:col-start-2" : ""}`}
             >
               <AdditionalServiceCard service={service} compactMobile={compactMobile} />
             </div>

@@ -61,7 +61,7 @@ export function WorksSection({
         </div>
 
         <div className="mt-4 text-center lg:mt-6">
-          <Link href="/raboty" className={SECTION_LINK}>
+          <Link href="/raboty" className={`zp-detail w-full sm:w-auto ${SECTION_LINK}`}>
             Смотреть все работы →
           </Link>
         </div>

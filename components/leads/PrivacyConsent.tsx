@@ -18,7 +18,7 @@ export function PrivacyConsent({
   return (
     <label
       htmlFor={id}
-      className={`flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-muted ${className}`}
+      className={`flex min-h-11 cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-muted ${className}`}
     >
       <input
         id={id}
@@ -27,7 +27,7 @@ export function PrivacyConsent({
         required
         checked={checked}
         onChange={(event) => onChange(event.target.checked)}
-        className="mt-0.5 size-4 shrink-0 rounded border-border text-accent focus:ring-accent"
+        className="size-5 shrink-0 rounded border-border text-accent focus:ring-accent"
       />
       <span>
         Я согласен с{" "}

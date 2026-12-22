@@ -61,7 +61,7 @@ export function Footer() {
             </p>
             <a
               href={company.phoneHref}
-              className="mt-2 inline-flex text-base font-semibold text-white transition-colors hover:text-accent lg:mt-5"
+              className="mt-2 inline-flex min-h-11 items-center text-base font-semibold text-white transition-colors hover:text-accent lg:mt-5"
             >
               {company.phone}
             </a>
@@ -70,7 +70,7 @@ export function Footer() {
                 href={company.social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`mt-3 block w-fit ${linkClassName} lg:mt-4`}
+                className={`flex min-h-11 items-center w-fit ${linkClassName} lg:mt-4`}
               >
                 {company.social.label}
               </a>
@@ -106,7 +106,7 @@ export function Footer() {
             {legal.privacy.published ? (
               <InternalLink
                 href={legal.privacy.href}
-                className={`inline-flex ${linkClassName}`}
+                className={`inline-flex min-h-11 items-center ${linkClassName}`}
               >
                 {legal.privacy.label}
               </InternalLink>

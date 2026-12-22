@@ -21,7 +21,7 @@ export function FenceRelatedLinks({ relatedFences }: FenceRelatedLinksProps) {
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {relatedFences.links.map((link) => (
               <li key={link.href}>
-                <InternalLink href={link.href} className={`text-sm ${SECTION_LINK}`}>
+                <InternalLink href={link.href} className={`inline-flex min-h-11 items-center text-sm ${SECTION_LINK}`}>
                   {link.label} →
                 </InternalLink>
               </li>

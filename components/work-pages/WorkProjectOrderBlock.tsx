@@ -35,9 +35,9 @@ export function WorkProjectOrderBlock({ project }: WorkProjectOrderBlockProps) {
         <div className="mt-5">
           <CalculatorWidget config={getFencePageCalculatorConfig(params.fenceType)} initialParams={params} />
         </div>
-        <div className="mt-4 flex flex-wrap gap-x-7 gap-y-3 font-semibold text-accent-text">
-          <Link href={getFenceCalculatorHref(project)}>Все варианты монтажа и цены →</Link>
-          <Link href={guide.href}>{guide.label} →</Link>
+        <div className="mt-4 flex flex-col items-stretch sm:flex-row sm:flex-wrap sm:gap-x-5">
+          <Link className="zp-detail" href={getFenceCalculatorHref(project)}>Все варианты монтажа и цены →</Link>
+          <Link className="zp-detail" href={guide.href}>{guide.label} →</Link>
         </div>
       </section>
     );

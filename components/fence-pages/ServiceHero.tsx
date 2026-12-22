@@ -8,10 +8,10 @@ import {
 } from "@/lib/section-styles";
 
 const primaryButtonClassName =
-  "inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-accent px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-auto sm:px-8";
+  "inline-flex min-h-12 w-full items-center justify-center zp-action text-center px-4 py-3 text-base font-semibold text-white transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-auto sm:px-8";
 
 const secondaryButtonClassName =
-  "inline-flex min-h-12 w-full items-center justify-center rounded-lg border border-border bg-surface px-6 py-3 text-base font-semibold text-foreground transition-colors hover:border-muted hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-auto sm:px-8";
+  "inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-border bg-surface text-center px-4 py-3 text-base font-semibold text-foreground transition-colors hover:border-muted hover:bg-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-auto sm:px-8";
 
 type ServiceHeroProps = {
   breadcrumbs: React.ReactNode;
@@ -70,7 +70,7 @@ export function ServiceHero({ breadcrumbs, hero }: ServiceHeroProps) {
 
           <p className={`${SECTION_LABEL} mt-4`}>{hero.label}</p>
 
-          <h1 className="mt-2 text-[clamp(1.875rem,4vw,2.75rem)] font-bold leading-tight tracking-tight text-foreground">
+          <h1 className="mt-2 text-[clamp(1.5rem,7.3vw,1.875rem)] sm:text-[clamp(1.875rem,4vw,2.75rem)] [overflow-wrap:anywhere] font-bold leading-tight tracking-tight text-foreground">
             {titleLines.map((line, index) => (
               <span key={line}>
                 {index > 0 ? (
@@ -94,7 +94,7 @@ export function ServiceHero({ breadcrumbs, hero }: ServiceHeroProps) {
             <p className="mt-0.5 text-sm text-muted">{hero.priceCaption}</p>
           </div>
 
-          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <Link href={hero.primaryCtaHref} className={primaryButtonClassName}>
               {hero.primaryCtaLabel}
             </Link>

@@ -15,9 +15,16 @@ export function MobileMenu() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previous;
     };
   }, [open]);
 
@@ -28,7 +35,7 @@ export function MobileMenu() {
         <button
           type="button"
           aria-label="Закрыть меню"
-          className="fixed inset-0 top-14 z-[60] lg:hidden"
+          className="fixed inset-0 top-14 z-[60] bg-black/25 lg:hidden"
           onClick={closeMenu}
         />
         <div
@@ -50,12 +57,12 @@ export function MobileMenu() {
           <div className="border-t border-border px-3 py-2">
             <a
               href={PHONE_HREF}
-              className="block px-3 py-1 text-[0.9375rem] font-semibold text-foreground"
+              className="flex min-h-11 items-center px-3 py-1 text-[0.9375rem] font-semibold text-foreground"
               onClick={closeMenu}
             >
               {PHONE}
             </a>
-            <div className="mt-1.5 px-3">
+            <div className="mt-1.5 px-3 pb-[calc(0.5rem+env(safe-area-inset-bottom))]">
               <HeaderCalculatorCta
                 className="min-h-10 w-full py-2 text-sm"
                 onClick={closeMenu}

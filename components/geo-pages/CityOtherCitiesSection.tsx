@@ -34,7 +34,7 @@ export function CityOtherCitiesSection({
           {links.map((link) => (
             <li key={link.label}>
               {link.published ? (
-                <Link href={link.href} className={SECTION_LINK}>
+                <Link href={link.href} className={`inline-flex min-h-11 items-center ${SECTION_LINK}`}>
                   {link.label} →
                 </Link>
               ) : (

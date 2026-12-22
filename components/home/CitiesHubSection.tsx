@@ -15,62 +15,28 @@ import {
   SECTION_LABEL,
 } from "@/lib/section-styles";
 
-function CityHubCard({
-  card,
-  compact,
-}: {
-  card: (typeof CITIES_HUB_CARDS)[number];
-  compact?: boolean;
-}) {
+function CityHubCard({ card }: { card: (typeof CITIES_HUB_CARDS)[number] }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface">
-      <TrackedCityLink href={card.href} city={card.name} className="block">
-        <div className="relative aspect-[3/2] overflow-hidden sm:aspect-video">
-          <Image
-            src={card.image}
-            alt={card.imageAlt}
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-          />
-        </div>
-      </TrackedCityLink>
-
-      <div className={`flex flex-1 flex-col ${compact ? "p-2 sm:p-4 lg:p-5" : "p-4 sm:p-5"}`}>
-        <h3
-          className={`font-bold tracking-tight text-foreground ${
-            compact ? "text-sm sm:text-lg lg:text-2xl" : "text-xl sm:text-2xl"
-          }`}
-        >
-          <TrackedCityLink
-            href={card.href}
-            city={card.name}
-            className="transition-colors hover:text-accent"
-          >
-            {card.name}
-          </TrackedCityLink>
+    <TrackedCityLink
+      href={card.href}
+      city={card.name}
+      className="group flex items-center gap-3 overflow-hidden rounded-2xl border border-border bg-white p-2 transition-colors hover:border-accent-text sm:flex-col sm:items-stretch sm:gap-0 sm:p-0"
+    >
+      <div className="relative size-[4.5rem] shrink-0 overflow-hidden rounded-xl sm:aspect-video sm:size-auto sm:rounded-none">
+        <Image src={card.image} alt={card.imageAlt} fill sizes="(max-width: 639px) 72px, 33vw" className="object-cover" />
+      </div>
+      <div className="min-w-0 flex-1 sm:p-4">
+        <h3 className="font-bold tracking-tight text-foreground group-hover:text-accent-text sm:text-lg lg:text-2xl">
+          {card.name}
         </h3>
-
-        <p
-          className={`mt-0.5 leading-snug text-muted ${
-            compact ? "text-[0.6875rem] line-clamp-2 sm:text-sm lg:text-base" : "text-sm sm:text-base"
-          }`}
-        >
+        <p className="mt-1 text-[0.8125rem] leading-snug text-[#526059] sm:text-sm lg:text-base">
           <span className="lg:hidden">{card.shortDescription}</span>
           <span className="hidden lg:inline">{card.fullDescription}</span>
         </p>
-
-        <TrackedCityLink
-          href={card.href}
-          city={card.name}
-          className={`mt-auto inline-flex font-semibold text-accent transition-colors hover:text-accent-hover ${
-            compact ? "pt-1.5 text-[0.6875rem] sm:text-sm lg:text-base" : "pt-3 text-sm sm:text-base"
-          }`}
-        >
-          {card.ctaLabel}
-        </TrackedCityLink>
       </div>
-    </article>
+      <span className="hidden p-4 pt-0 font-semibold text-accent-text sm:block">{card.ctaLabel}</span>
+      <span aria-hidden="true" className="pr-1 text-lg text-accent-text sm:hidden">→</span>
+    </TrackedCityLink>
   );
 }
 
@@ -90,10 +56,10 @@ export function CitiesHubSection() {
         </div>
 
         <div
-          className={`${HOME_SECTION_CONTENT_MT} grid grid-cols-3 gap-2 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-5`}
+          className={`${HOME_SECTION_CONTENT_MT} grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-3 lg:gap-5`}
         >
           {CITIES_HUB_CARDS.map((card) => (
-            <CityHubCard key={card.href} card={card} compact />
+            <CityHubCard key={card.href} card={card} />
           ))}
         </div>
 
@@ -111,7 +77,7 @@ export function CitiesHubSection() {
               <TrackedCityLink
                 href={area.href}
                 city={area.name}
-                className="text-sm font-semibold text-foreground transition-colors hover:text-accent"
+                className="inline-flex min-h-11 items-center text-sm font-semibold text-accent-text"
               >
                 {area.name} →
               </TrackedCityLink>

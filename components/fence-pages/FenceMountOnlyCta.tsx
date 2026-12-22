@@ -23,7 +23,7 @@ export function FenceMountOnlyCta() {
           </div>
           <Link
             href={MONTAZH_IZ_MATERIALA_HREF}
-            className="inline-flex shrink-0 text-sm font-semibold text-accent transition-colors hover:text-accent-hover"
+            className="zp-detail"
           >
             Подробнее →
           </Link>

@@ -54,7 +54,7 @@ export function ProjectCard({
             {formatWorkLocation(project)}
           </p>
 
-          <h3 className="mt-0.5 line-clamp-2 text-base font-bold leading-snug tracking-tight text-foreground">
+          <h3 className="mt-1 text-[clamp(0.8125rem,3.7vw,1rem)] [overflow-wrap:anywhere] font-bold leading-snug tracking-tight text-foreground">
             {linkToDetail ? (
               <InternalLink href={href} className="transition-colors hover:text-accent">
                 {project.title}
@@ -69,7 +69,7 @@ export function ProjectCard({
           </p>
 
           {pricePerMeter || duration ? (
-            <p className="mt-0.5 text-sm font-semibold text-foreground/90">
+            <p className="mt-auto pt-2 text-sm font-semibold text-[#145b37]">
               {[pricePerMeter, duration].filter(Boolean).join(" • ")}
             </p>
           ) : null}
@@ -83,7 +83,7 @@ export function ProjectCard({
           {linkToDetail ? (
             <InternalLink
               href={href}
-              className="mt-auto inline-flex pt-2 text-sm font-semibold text-foreground transition-colors hover:text-accent"
+              className="zp-detail mt-3"
             >
               Подробнее →
             </InternalLink>
@@ -131,7 +131,7 @@ export function ProjectCard({
         </p>
 
         <h3
-          className={`mt-0.5 text-base font-bold leading-snug tracking-tight text-foreground lg:text-lg ${
+          className={`mt-0.5 [overflow-wrap:anywhere] text-base font-bold leading-snug tracking-tight text-foreground lg:text-lg ${
             useAlignedLayout ? "lg:line-clamp-2 lg:min-h-[3.25rem]" : ""
           }`}
         >
@@ -193,7 +193,7 @@ export function ProjectCard({
 
                 <p
                   className={`text-xs leading-relaxed text-muted lg:line-clamp-2 lg:min-h-[2.5rem] ${
-                    project.priceNote ? "mt-0.5" : "lg:invisible"
+                    project.priceNote ? "mt-0.5" : "hidden lg:block lg:invisible"
                   }`}
                 >
                   {project.priceNote ?? "\u00A0"}
@@ -202,7 +202,7 @@ export function ProjectCard({
                 {linkToDetail ? (
                   <InternalLink
                     href={href}
-                    className="mt-2 inline-flex text-sm font-semibold text-foreground transition-colors hover:text-accent"
+                    className="zp-detail mt-3"
                   >
                     Подробнее →
                   </InternalLink>
@@ -219,7 +219,7 @@ export function ProjectCard({
         {!useAlignedLayout && linkToDetail ? (
           <InternalLink
             href={href}
-            className="mt-2 inline-flex text-sm font-semibold text-foreground transition-colors hover:text-accent lg:mt-2.5"
+            className="zp-detail mt-3"
           >
             {detailed ? "Подробнее →" : "Смотреть объект →"}
           </InternalLink>

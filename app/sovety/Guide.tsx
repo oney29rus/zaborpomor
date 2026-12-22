@@ -108,7 +108,7 @@ export function Guide({ name, intro, children, related }: {
       <nav aria-label="Полезные расчёты" className="mt-10 grid gap-4 border-t border-border pt-6 sm:grid-cols-2">
         {related.map(k => <GuideCard name={k} key={k} />)}
       </nav>
-      <Link href="/sovety" className="mt-5 inline-block font-semibold text-accent-text">Все советы и расчёты →</Link>
+      <Link href="/sovety" className="mt-5 inline-flex min-h-11 items-center font-semibold text-accent-text">Все советы и расчёты →</Link>
     </main>
     <Footer />
   </>;
