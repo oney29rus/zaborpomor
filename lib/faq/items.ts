@@ -1,5 +1,4 @@
-import { getPricePerMeter } from "@/lib/calculator/prices";
-import { formatPrice } from "@/lib/calculator/format";
+import { lengthDiscountNote, lineLabel } from "@/lib/pricing/fence-price-labels";
 import type { FaqSet } from "./types";
 
 export const HOMEPAGE_FAQ: FaqSet = {
@@ -9,7 +8,7 @@ export const HOMEPAGE_FAQ: FaqSet = {
       id: "cost",
       question: "Сколько стоит установить забор под ключ?",
       answer:
-        `За 50 м забора высотой 1,8 м из сварной сетки получится от ${formatPrice(50 * getPricePerMeter("svarka-setka", 1.8))}, из профнастила — от ${formatPrice(50 * getPricePerMeter("profnastil", 1.8))}. В цену входят материалы и установка. Ворота, калитку и дополнительные работы считаем отдельно. Точную стоимость согласуем после замера.`,
+        `За 50 м забора высотой 1,8 м из сварной сетки получится ${lineLabel("svarka-setka", 1.8, 50)}, из профнастила — ${lineLabel("profnastil", 1.8, 50)}. В цену входят материалы и установка. Ворота, калитку и дополнительные работы считаем отдельно. ${lengthDiscountNote}`,
       answerLink: { href: "/sovety/zabor-dlya-dachi", label: "Сравнить варианты для дачи →" },
     },
     {

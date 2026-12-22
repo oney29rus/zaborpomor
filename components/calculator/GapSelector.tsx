@@ -2,7 +2,6 @@
 
 import {
   METALLOSHTAKETNIK_GAP_2CM_SURCHARGE_PER_METER,
-  getPricePerMeter,
 } from "@/lib/calculator/prices";
 import type { GapOption } from "@/lib/calculator/types";
 
@@ -23,7 +22,7 @@ const GAP_OPTIONS: { id: GapOption; label: string; note?: string }[] = [
   {
     id: "shahmatka",
     label: "Шахматка",
-    note: `от ${getPricePerMeter("shtaketnik-shahmatka", 1.5).toLocaleString("ru-RU")} ₽/м`,
+    note: "два ряда",
   },
 ];
 

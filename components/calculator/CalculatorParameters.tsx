@@ -102,6 +102,7 @@ export function CalculatorParameters({
         <div>
           <FieldLabel compactMobile={compactMobile}>Вариант</FieldLabel>
           <MetallVariantSelector
+            height={height}
             value={metallVariant}
             compactMobile={compactMobile}
             onChange={onMetallVariantChange}

@@ -1,16 +1,16 @@
 "use client";
 
 import { FenceTypeSpriteThumb } from "@/components/calculator/FenceTypeSpriteThumb";
-import { resolveFenceFromPricePerMeter } from "@/lib/calculator/display";
-import { formatPrice } from "@/lib/calculator/format";
+import { meterLabel } from "@/lib/pricing/fence-price-labels";
 import {
   getCalculatorFenceTypes,
   getCalculatorFenceTypesSortedByPrice,
 } from "@/lib/calculator/prices";
-import type { FenceTypeId } from "@/lib/calculator/types";
+import type { FenceHeight, FenceTypeId } from "@/lib/calculator/types";
 
 type FenceTypeSelectorProps = {
   value: FenceTypeId;
+  height: FenceHeight;
   onChange: (value: FenceTypeId) => void;
   allowedTypes?: FenceTypeId[] | "all";
   variant?: "cards" | "compact";
@@ -57,21 +57,19 @@ function resolveFenceTypes(
 function CompactFenceTypeGrid({
   fenceTypes,
   value,
+  height,
   onChange,
 }: {
   fenceTypes: ReturnType<typeof resolveFenceTypes>;
   value: FenceTypeId;
+  height: FenceHeight;
   onChange: (value: FenceTypeId) => void;
 }) {
   return (
     <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:gap-3">
       {fenceTypes.map((type) => {
         const isActive = value === type.id;
-        const pricePerMeter = resolveFenceFromPricePerMeter(type.id);
-        const priceLabel =
-          pricePerMeter !== null
-            ? `от ${formatPrice(pricePerMeter)}/м`
-            : "Цена по расчёту";
+        const priceLabel = type.pricePerMeter15 === null ? "Цена по расчёту" : meterLabel(type.id, height);
 
         return (
           <button
@@ -107,10 +105,12 @@ function CompactFenceTypeGrid({
 function ScrollableFenceTypeGrid({
   fenceTypes,
   value,
+  height,
   onChange,
 }: {
   fenceTypes: ReturnType<typeof resolveFenceTypes>;
   value: FenceTypeId;
+  height: FenceHeight;
   onChange: (value: FenceTypeId) => void;
 }) {
   return (
@@ -118,11 +118,7 @@ function ScrollableFenceTypeGrid({
       <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] lg:grid lg:grid-cols-3 lg:gap-2.5 lg:overflow-visible lg:pb-0 [&::-webkit-scrollbar]:hidden">
         {fenceTypes.map((type) => {
           const isActive = value === type.id;
-          const pricePerMeter = resolveFenceFromPricePerMeter(type.id);
-          const priceLabel =
-            pricePerMeter !== null
-              ? `от ${formatPrice(pricePerMeter)}/м`
-              : "Цена по расчёту";
+          const priceLabel = type.pricePerMeter15 === null ? "Цена по расчёту" : meterLabel(type.id, height);
 
           return (
             <button
@@ -163,6 +159,7 @@ function ScrollableFenceTypeGrid({
 
 export function FenceTypeSelector({
   value,
+  height,
   onChange,
   allowedTypes = "all",
   variant = "cards",
@@ -180,7 +177,6 @@ export function FenceTypeSelector({
       <div className="grid gap-3 sm:grid-cols-2">
         {fenceTypes.map((type) => {
           const isActive = value === type.id;
-          const pricePerMeter = resolveFenceFromPricePerMeter(type.id);
 
           return (
             <button
@@ -198,9 +194,7 @@ export function FenceTypeSelector({
                 {type.label}
               </span>
               <span className="mt-0.5 block text-xs text-muted">
-                {pricePerMeter !== null
-                  ? `от ${formatPrice(pricePerMeter)}/м`
-                  : "Цена по расчёту"}
+                {type.pricePerMeter15 === null ? "Цена по расчёту" : meterLabel(type.id, height)}
               </span>
             </button>
           );
@@ -214,6 +208,7 @@ export function FenceTypeSelector({
       <CompactFenceTypeGrid
         fenceTypes={fenceTypes}
         value={value}
+        height={height}
         onChange={handleChange}
       />
     );
@@ -223,6 +218,7 @@ export function FenceTypeSelector({
     <ScrollableFenceTypeGrid
       fenceTypes={fenceTypes}
       value={value}
+      height={height}
       onChange={handleChange}
     />
   );

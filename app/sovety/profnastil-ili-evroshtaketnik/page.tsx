@@ -1,6 +1,7 @@
+import { getMeterRange, lineRange, addRanges } from "@/lib/calculator/prices";
 import Link from "next/link";
 import Image from "next/image";
-import { formatPrice } from "@/lib/calculator/format";
+import { formatPrice, formatRange } from "@/lib/calculator/format";
 import { getPricePerMeter, PROFNASTIL_DOUBLE_SIDED_SURCHARGE_PER_METER as paint } from "@/lib/calculator/prices";
 import { WORK_IMAGES, WORK_IMAGE_ALTS } from "@/lib/works/assets";
 import { Guide, Topic, guideMetadata } from "../Guide";
@@ -9,10 +10,12 @@ import { MaterialCosts } from "./MaterialCosts";
 export const metadata = guideMetadata("materials");
 
 export default function Materials() {
+  const solid = (n: number) => lineRange(getMeterRange("profnastil", 1.8), n);
+  const slats = (n: number) => lineRange(getMeterRange("metalloshtaketnik", 1.8), n);
   const sheet = getPricePerMeter("profnastil",1.8);
   const picket = getPricePerMeter("metalloshtaketnik",1.8);
   return <Guide name="materials" related={["sheet","dacha"]} intro={<>
-    На фасад длиной 30 м при высоте 1,8 м профлист обойдётся от <strong>{formatPrice(30*sheet)}</strong>, евроштакетник с просветом 4 см — от <strong>{formatPrice(30*picket)}</strong>. С двусторонней окраской профлиста разница между ними составит {formatPrice(30*Math.abs(picket-sheet-paint))}.
+    На фасад длиной 30 м при высоте 1,8 м профлист обойдётся в <strong>{formatRange(solid(30))}</strong>, евроштакетник с просветом 4 см — <strong>{formatRange(slats(30))}</strong>. С двусторонней окраской профлиста разница по базовым тарифам составит {formatPrice(30*Math.abs(picket-sheet-paint))}.
   </>}>
     <MaterialCosts />
     <div className="mt-7 grid gap-6 sm:grid-cols-2">
@@ -29,7 +32,7 @@ export default function Materials() {
       </section>)}
     </div>
     <Topic title="Когда выгодно сочетать два материала">
-      <p>Если вдоль дороги стоит дом, а у въезда растут кусты, можно закрыть профлистом 20 м перед окнами, а ещё на 10 м поставить штакетник с зазором 4 см. При высоте 1,8 м такая линия стоит от {formatPrice(20*sheet+10*picket)}. По сравнению с 30 м штакетника экономия составит {formatPrice(20*(picket-sheet))} без учёта ворот.</p>
+      <p>Если вдоль дороги стоит дом, а у въезда растут кусты, можно закрыть профлистом 20 м перед окнами, а ещё на 10 м поставить штакетник с зазором 4 см. При высоте 1,8 м такая линия стоит {formatRange(addRanges(solid(20), slats(10)))}. По сравнению с 30 м штакетника экономия по базовым тарифам составит {formatPrice(20*(picket-sheet))} без учёта ворот.</p>
       <p>Посмотрите <Link href="/raboty/kombinirovannyy-zabor-snt-pomorochka">комбинированное ограждение в СНТ «Поморочка»</Link>. Если материал уже выбран, добавьте въезд к расчёту <Link href="/zabory/profnastil#calculator">профнастила</Link> или <Link href="/zabory/metalloshtaketnik#calculator">металлического штакетника</Link>.</p>
     </Topic>
   </Guide>;

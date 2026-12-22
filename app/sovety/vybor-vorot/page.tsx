@@ -1,3 +1,4 @@
+import { lineLabel } from "@/lib/pricing/fence-price-labels";
 import Image from "next/image";
 import Link from "next/link";
 import { Header } from "@/components/layout/Header";
@@ -5,7 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { FinalCtaSection } from "@/components/cta/FinalCtaSection";
 import { formatPrice } from "@/lib/calculator/format";
 import {
-  GATE_AUTOMATION_NICE_PRICE as motor, getPricePerMeter,
+  GATE_AUTOMATION_NICE_PRICE as motor,
   SLIDING_GATE_CALCULATOR_SURCHARGE as slidingExtra,
   SLIDING_GATE_STANDALONE_FROM as sliding,
   SWING_GATE_CALCULATOR_SURCHARGE as swingExtra,
@@ -35,7 +36,7 @@ const options = [
 ] as const;
 
 export default function GateGuide() {
-  const line = getPricePerMeter("profnastil",1.8)*30;
+  const line = (extra = 0) => lineLabel("profnastil", 1.8, 30, extra);
   return <>
     <Header />
     <main>
@@ -68,11 +69,11 @@ export default function GateGuide() {
                 <h3 className="font-bold">{name}</h3>
                 <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
                   <div><dt>Ворота</dt><dd className="font-semibold">от {formatPrice(alone)}</dd></div>
-                  <div><dt>Весь фасад</dt><dd className="font-bold text-accent-text">от {formatPrice(line+extra)}</dd></div>
+                  <div><dt>Весь фасад</dt><dd className="font-bold text-accent-text">{line(extra)}</dd></div>
                 </dl>
               </div>)}
           </div>
-          <p className="mt-4 leading-relaxed">Калькулятор берёт {formatPrice(line)} за всю линию и прибавляет {formatPrice(swingExtra)} за распашные ворота или {formatPrice(slidingExtra)} за откатные. Привод Nice добавляет {formatPrice(motor)}. Калитка и дополнительные работы в пример не входят.</p>
+          <p className="mt-4 leading-relaxed">Калькулятор берёт {line()} за всю линию и прибавляет {formatPrice(swingExtra)} за распашные ворота или {formatPrice(slidingExtra)} за откатные. Привод Nice добавляет {formatPrice(motor)}. Калитка и дополнительные работы в пример не входят.</p>
           <Link href="/zabory/profnastil#calculator" className="mt-4 inline-flex min-h-12 items-center rounded-xl bg-[#11683b] px-4 py-2 font-semibold text-white">Рассчитать свою длину с воротами →</Link>
         </section>
         <h2 className="mt-8 text-2xl font-bold tracking-tight">Сколько стоят откатные ворота с автоматикой</h2>

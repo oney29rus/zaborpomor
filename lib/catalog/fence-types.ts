@@ -1,8 +1,7 @@
+import { fencePriceFromLabel15 } from "@/lib/pricing/fence-price-labels";
 import type { FenceTypeId } from "@/lib/calculator/types";
 import {
-  formatPricePerMeterLabel,
   getFenceTypeConfig,
-  getPricePerMeter,
 } from "@/lib/calculator/prices";
 import { getFenceHeroMedia } from "@/lib/fence-pages/hero-media";
 
@@ -11,7 +10,7 @@ export type FenceCatalogSize = "featured" | "standard" | "wide";
 export type FenceCatalogItem = {
   slug: string;
   title: string;
-  /** Готовая строка для UI: «от 4 000 ₽/м» или «Цена по расчёту». */
+  /** Готовая строка для UI: диапазон за метр или «Цена по расчёту». */
   priceLabel: string;
   description: string;
   href: string;
@@ -43,7 +42,7 @@ function buildCatalogPriceLabel(slug: string): string {
     return "Цена по расчёту";
   }
 
-  return formatPricePerMeterLabel(getPricePerMeter(fenceTypeId, 1.5));
+  return fencePriceFromLabel15(fenceTypeId);
 }
 
 function buildCatalogHero(slug: string): Pick<

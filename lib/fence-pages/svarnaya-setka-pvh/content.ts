@@ -23,7 +23,7 @@ export const SVARNAYA_SETKA_PVH_PAGE: FencePageContent = {
   fenceTypeId: "svarka-setka-pvh",
   seo: {
     title:
-      "Забор из сварной сетки ПВХ — цена от 2 800 ₽/м | Заборы Поморья",
+      `Забор из сварной сетки ПВХ — цена ${fencePriceFromLabel15("svarka-setka-pvh")} | Заборы Поморья`,
     description:
       "Заборы из сварной сетки с ПВХ-покрытием в Архангельске и области. Монтаж под ключ, расчёт стоимости, бесплатный замер и гарантия 24 месяца.",
     canonicalPath: CANONICAL_PATH,
@@ -37,7 +37,7 @@ export const SVARNAYA_SETKA_PVH_PAGE: FencePageContent = {
     label: "СВАРНАЯ СЕТКА ПВХ",
     title: "Забор из сварной сетки ПВХ под ключ",
     description:
-      "Установим забор из сварной сетки с ПВХ-покрытием в Архангельске, Северодвинске, Новодвинске и ближайших районах. Материал и монтаж — от 2 800 ₽/м.",
+      `Установим забор из сварной сетки с ПВХ-покрытием в Архангельске, Северодвинске, Новодвинске и ближайших районах. Материал и монтаж — ${fencePriceFromLabel15("svarka-setka-pvh")}.`,
     priceLabel: fencePriceFromLabel15("svarka-setka-pvh"),
     priceCaption: "с материалом и монтажом",
     primaryCtaLabel: "Рассчитать стоимость",

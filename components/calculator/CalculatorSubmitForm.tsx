@@ -7,7 +7,7 @@ import { PhoneInput } from "@/components/leads/PhoneInput";
 import { PrivacyConsent } from "@/components/leads/PrivacyConsent";
 import { trackEvent } from "@/lib/analytics/track";
 import type { CalculatorParameterFlags } from "@/lib/calculator/config";
-import { formatPrice } from "@/lib/calculator/format";
+import { formatRange } from "@/lib/calculator/format";
 import type {
   CalculatorParams,
   CalculatorResult,
@@ -50,7 +50,7 @@ export function CalculatorSubmitForm({
 
   const summaryLine = buildCalculatorSummaryLine(params, parameterFlags);
   const estimatedLabel =
-    result.kind === "priced" ? formatPrice(result.total) : null;
+    result.kind === "priced" ? formatRange(result.totalRange) : null;
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -136,7 +136,7 @@ export function CalculatorSubmitForm({
           </p>
           {estimatedLabel ? (
             <p className="mt-2 text-sm text-muted">
-              Ориентировочно:{" "}
+              До скидки{" "}
               <span className="font-semibold text-foreground">{estimatedLabel}</span>
             </p>
           ) : null}

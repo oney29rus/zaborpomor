@@ -1,5 +1,5 @@
 import { getFenceTypeConfig } from "@/lib/calculator/prices";
-import { formatPrice } from "@/lib/calculator/format";
+import { fencePriceFromLabel15 } from "./fence-price-labels";
 import type { FeaturedPricePlan } from "@/lib/pricing/featured-plans";
 
 export function getPlanPriceLabel(fenceTypeId: FeaturedPricePlan["fenceTypeId"]): string {
@@ -10,7 +10,7 @@ export function getPlanPriceLabel(fenceTypeId: FeaturedPricePlan["fenceTypeId"])
     return "Цена по расчёту";
   }
 
-  return `от ${formatPrice(price)}/м`;
+  return fencePriceFromLabel15(fenceTypeId);
 }
 
 export function getPlanTitle(fenceTypeId: FeaturedPricePlan["fenceTypeId"]): string {

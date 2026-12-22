@@ -1,4 +1,4 @@
-import type { FenceHeight } from "@/lib/calculator/types";
+import type { FenceHeight, PriceRange } from "@/lib/calculator/types";
 
 const currencyFormatter = new Intl.NumberFormat("ru-RU", {
   style: "currency",
@@ -8,6 +8,14 @@ const currencyFormatter = new Intl.NumberFormat("ru-RU", {
 
 export function formatPrice(amount: number): string {
   return currencyFormatter.format(amount);
+}
+
+export function formatRange({ min, max }: PriceRange): string {
+  return min === max ? formatPrice(min) : `${min.toLocaleString("ru-RU")}–${formatPrice(max)}`;
+}
+
+export function formatEstimate(range: PriceRange): string {
+  return range.min === range.max ? `от ${formatPrice(range.min)}` : formatRange(range);
 }
 
 export function formatLength(meters: number): string {
