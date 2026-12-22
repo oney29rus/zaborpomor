@@ -1,4 +1,3 @@
-import { MobileExpandableText } from "@/components/ui/MobileExpandableText";
 import { WHY_WARRANTY } from "@/lib/why/benefits";
 
 type WarrantyHighlightProps = {
@@ -31,18 +30,7 @@ export function WarrantyHighlight({ compactMobile = false }: WarrantyHighlightPr
       >
         {WHY_WARRANTY.title}
       </p>
-      {compactMobile ? (
-        <MobileExpandableText
-          collapsedLines={2}
-          className="mt-2 text-sm leading-relaxed text-muted sm:mt-3 sm:text-[0.9375rem]"
-        >
-          {WHY_WARRANTY.description}
-        </MobileExpandableText>
-      ) : (
-        <p className="mt-3 text-sm leading-relaxed text-muted sm:text-[0.9375rem]">
-          {WHY_WARRANTY.description}
-        </p>
-      )}
+      <p className="mt-2 text-sm leading-relaxed text-[#526059] sm:mt-3 sm:text-[0.9375rem]">{WHY_WARRANTY.description}</p>
     </div>
   );
 }

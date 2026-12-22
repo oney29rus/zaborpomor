@@ -33,26 +33,26 @@ export function CompactFenceTypeCard({ item }: CompactFenceTypeCardProps) {
       </Link>
 
       <div className="mt-2.5 flex flex-1 flex-col">
-        <h3 className="text-sm font-bold leading-snug text-foreground sm:text-base">
+        <h3 className="text-[clamp(0.8125rem,3.55vw,1rem)] font-bold tracking-tight [overflow-wrap:anywhere] leading-snug text-foreground sm:text-base">
           <Link
             href={item.href}
             className="transition-colors hover:text-accent"
           >
-            {item.title}
+            {item.title === "Металлоштакетник" ? <>Металло&shy;штакетник</> : item.title}
           </Link>
         </h3>
 
-        <p className="mt-0.5 text-sm font-semibold text-foreground/90">
+        <p className="mt-1.5 text-[clamp(0.8125rem,3.55vw,1rem)] font-semibold tracking-tight text-[#145b37]">
           {item.priceLabel}
         </p>
 
-        <p className="mt-1 line-clamp-2 text-xs leading-snug text-muted sm:text-sm">
+        <p className="mt-1 mb-3 line-clamp-2 text-xs leading-snug text-muted sm:text-sm">
           {item.description}
         </p>
 
         <Link
           href={item.href}
-          className="mt-auto inline-flex pt-2 text-xs font-semibold text-accent transition-colors hover:text-accent-hover sm:text-sm"
+          className="zp-detail mt-auto"
         >
           Подробнее →
         </Link>

@@ -39,7 +39,7 @@ export function FenceWorksSection({
 
         {works.allWorksPublished ? (
           <div className="mt-6 text-center">
-            <Link href={works.allWorksHref} className={SECTION_LINK}>
+            <Link href={works.allWorksHref} className={`zp-detail ${SECTION_LINK}`}>
               Смотреть все работы →
             </Link>
           </div>

@@ -78,19 +78,19 @@ export function CalculatorSection({
             initialParams={initialParams}
           />
           {compactMobile && (
-            <p className="mt-5 text-center lg:text-left">
-              <Link className="font-semibold text-accent-text" href="/sovety/stoimost-zabora">
-                Не знаете длину? Рассчитайте по сторонам участка →
+            <p className="mt-4 text-center lg:text-left">
+              <Link className="zp-detail" href="/sovety/stoimost-zabora">
+                Рассчитать длину по сторонам участка →
               </Link>
             </p>
           )}
           {isUniversal ? (
-            <p className="mt-2 text-center text-sm text-muted max-lg:mt-2 lg:mt-4 lg:text-left">
+            <p className="mt-2 text-center text-sm text-muted lg:text-left">
               <Link
                 href={MONTAZH_IZ_MATERIALA_HREF}
-                className="font-semibold text-accent transition-colors hover:text-accent-hover"
+                className="zp-detail"
               >
-                Материал уже куплен? Рассчитать только монтаж →
+                Узнать цену монтажа без материалов →
               </Link>
             </p>
           ) : null}

@@ -22,7 +22,7 @@ export function AdditionalServiceCard({
         />
       </Link>
 
-      <div className={`flex flex-1 flex-col ${compactMobile ? "mt-1.5 lg:mt-3" : "mt-3"}`}>
+      <div className={`flex flex-1 flex-col ${compactMobile ? "mt-3" : "mt-3"}`}>
         <h3
           className={`font-bold leading-snug text-foreground ${
             compactMobile ? "text-sm lg:text-base" : "text-base"
@@ -38,7 +38,7 @@ export function AdditionalServiceCard({
 
         <p
           className={`font-bold tracking-tight text-foreground ${
-            compactMobile ? "mt-0.5 text-sm lg:mt-1 lg:text-base" : "mt-1 text-base"
+            compactMobile ? "mt-1 text-[clamp(0.8125rem,3.5vw,1rem)] text-[#145b37]" : "mt-1 text-base"
           }`}
         >
           {service.priceLabel}
@@ -74,14 +74,11 @@ export function AdditionalServiceCard({
           </p>
         ) : null}
 
-        <Link
-          href={service.href}
-          className={`mt-auto inline-flex font-semibold text-accent transition-colors hover:text-accent-hover ${
-            compactMobile ? "pt-1.5 text-xs lg:pt-3 lg:text-sm" : "pt-3 text-sm"
-          }`}
-        >
-          Подробнее →
-        </Link>
+        <div className="mt-auto pt-3">
+          <Link href={service.href} className="zp-detail" aria-label={`Подробнее — ${service.title}`}>
+            Подробнее →
+          </Link>
+        </div>
       </div>
     </article>
   );

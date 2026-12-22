@@ -134,7 +134,7 @@ export function WorksGrid({
         </p>
       ) : mobileLayout === "grid-two" ? (
         <div
-          className={`grid grid-cols-2 items-stretch gap-3 ${topSpacing} lg:grid-cols-3 lg:gap-5`}
+          className={`grid grid-cols-2 items-stretch gap-x-3 gap-y-6 ${topSpacing} lg:grid-cols-3 lg:gap-5`}
         >
           {projectsToRender.map((project, index) => renderCard(project, index))}
         </div>

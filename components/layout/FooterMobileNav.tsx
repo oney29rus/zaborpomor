@@ -5,7 +5,7 @@ import { useState } from "react";
 import type { FooterNavItem } from "@/lib/footer/types";
 
 const linkClassName =
-  "text-sm text-white/70 transition-colors hover:text-accent";
+  "flex min-h-11 items-center text-sm text-white/85 transition-colors hover:text-accent";
 
 function FooterNavLink({ item }: { item: FooterNavItem }) {
   if (!item.published) {
@@ -36,7 +36,7 @@ function FooterAccordionGroup({
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="flex w-full items-center justify-between py-2.5 text-left text-sm font-semibold text-white"
+        className="flex min-h-12 w-full items-center justify-between py-2.5 text-left text-sm font-semibold text-white"
       >
         {title}
         <span
@@ -47,7 +47,7 @@ function FooterAccordionGroup({
         </span>
       </button>
       {open ? (
-        <ul className="space-y-2 pb-3">
+        <ul className="pb-2">
           {items.map((item) => (
             <li key={`${title}-${item.href}`}>
               <FooterNavLink item={item} />

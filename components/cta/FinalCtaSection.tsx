@@ -88,7 +88,7 @@ export function FinalCtaSection({
             <p className="text-sm text-white/70">Или позвоните:</p>
             <a
               href={PHONE_HREF}
-              className="mt-1 inline-flex text-base font-semibold text-white transition-opacity hover:opacity-85 lg:text-lg"
+              className="mt-1 inline-flex min-h-11 items-center text-base font-semibold text-white transition-opacity hover:opacity-85 lg:text-lg"
             >
               {PHONE}
             </a>

@@ -48,7 +48,7 @@ export default function PrivacyPage() {
         <section className="border-b border-border bg-surface py-8 sm:py-10">
           <div className={`${SECTION_CONTAINER} max-w-3xl`}>
             <Breadcrumbs items={breadcrumbs} />
-            <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            <h1 className="mt-4 [overflow-wrap:anywhere] text-[clamp(1.25rem,6.4vw,1.875rem)] font-bold tracking-tight text-foreground sm:text-4xl">
               Политика конфиденциальности
             </h1>
             <p className="mt-3 text-sm text-muted">

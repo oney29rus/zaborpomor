@@ -36,9 +36,9 @@ export function CityPricingSection({
 
         <div className={`${SECTION_CONTENT_MT} w-full lg:w-[70%] lg:max-w-[52rem]`}>
           <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-sm">
-            <div className="hidden border-b border-border bg-background/60 px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-muted sm:grid sm:grid-cols-[minmax(0,1.1fr)_minmax(0,0.55fr)_minmax(0,1.35fr)] sm:gap-5 sm:px-6 lg:px-7">
+            <div className="hidden border-b border-border bg-background/60 px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-muted sm:grid sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1.35fr)] sm:gap-5 sm:px-6 lg:px-7">
               <span>Тип забора</span>
-              <span>Цена от</span>
+              <span>Цена за метр</span>
               <span>Что входит</span>
             </div>
 
@@ -52,7 +52,7 @@ export function CityPricingSection({
                 return (
                   <li
                     key={type.id}
-                    className="px-5 py-4 sm:grid sm:grid-cols-[minmax(0,1.1fr)_minmax(0,0.55fr)_minmax(0,1.35fr)] sm:items-start sm:gap-5 sm:px-6 sm:py-4 lg:px-7 lg:py-[1.125rem]"
+                    className="px-4 py-3 sm:grid sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1.35fr)] sm:items-start sm:gap-5 sm:px-6 sm:py-4 lg:px-7 lg:py-[1.125rem]"
                   >
                     <div>
                       {catalogItem ? (
@@ -69,17 +69,20 @@ export function CityPricingSection({
                       )}
                     </div>
 
-                    <p className="mt-1.5 text-base font-bold tracking-tight text-foreground sm:mt-0 sm:text-[1.0625rem]">
+                    <p className="mt-1 text-base font-bold tracking-tight text-[#145b37] sm:mt-0 sm:text-[1.0625rem]">
                       {getPlanPriceLabel(type.id)}
                     </p>
 
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted sm:mt-0">
+                    <p className="hidden text-sm leading-relaxed text-muted sm:block">
                       {INCLUDED_SUMMARY}
                     </p>
                   </li>
                 );
               })}
             </ul>
+            <p className="border-t border-border bg-[#f3f8f4] p-4 text-sm leading-relaxed sm:hidden">
+              Цены указаны для высоты 1,5 м. В стоимость входят {INCLUDED_SUMMARY}.
+            </p>
           </div>
 
           <p className="mt-3 text-sm leading-relaxed text-muted">

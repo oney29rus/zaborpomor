@@ -23,7 +23,7 @@ function quote(overrides: Partial<CalculatorParams>) {
 export async function GET() {
   const template = await readFile(join(process.cwd(), "app", "konstruktor", "template.html"), "utf8");
   const config = {
-    rates: types.map(fenceType => heights.map(height => quote({ fenceType, height }).pricePerMeter)),
+    rates: types.map(fenceType => heights.map(height => quote({ fenceType, height }).meterRange)),
     gateRates: (["none", "swing", "sliding"] as const).map(gateType => quote({ gateType }).breakdown.gateCost),
     motorRate: quote({ gateType: "sliding", hasGateAutomation: true }).breakdown.gateAutomationCost,
     wicketRate: quote({ hasWicket: true }).breakdown.wicketCost,

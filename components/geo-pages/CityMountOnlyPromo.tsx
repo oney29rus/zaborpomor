@@ -63,7 +63,7 @@ export function CityMountOnlyPromo({
 
           <Link
             href={ctaHref}
-            className="mt-3 inline-flex shrink-0 text-sm font-semibold text-accent transition-colors hover:text-accent-hover lg:mt-0"
+            className="zp-detail lg:mt-0"
           >
             {ctaLabel}
           </Link>
