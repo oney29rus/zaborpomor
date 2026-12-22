@@ -57,7 +57,7 @@ export function WorkProjectOrderBlock({ project }: WorkProjectOrderBlockProps) {
       <div className="mt-5">
         <Link
           href={getFenceCalculatorHref(project)}
-          className="inline-flex min-h-12 w-full items-center justify-center rounded-lg bg-[#11783f] px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-auto"
+          className="inline-flex min-h-12 w-full items-center justify-center rounded-lg zp-action px-6 py-3 text-base font-semibold text-white transition-colors hover:bg-accent-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:w-auto"
         >
           Рассчитать стоимость
         </Link>

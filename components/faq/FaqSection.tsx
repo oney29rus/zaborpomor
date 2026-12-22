@@ -22,7 +22,7 @@ function FaqSidebar() {
         <a href={PHONE_HREF} className={SECTION_LINK}>
           {PHONE}
         </a>
-        <Link href="#calculator" className={`text-sm ${SECTION_LINK}`}>
+        <Link href="#calculator" className="zp-action min-h-12 items-center justify-center px-5 py-3 text-center text-sm font-semibold sm:text-base inline-flex self-start">
           Рассчитать стоимость →
         </Link>
       </div>

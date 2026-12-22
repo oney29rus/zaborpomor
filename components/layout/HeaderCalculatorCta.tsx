@@ -19,7 +19,7 @@ export function HeaderCalculatorCta({
   return (
     <ButtonLink
       href={href}
-      variant="secondary"
+      variant="primary"
       className={className}
       onClick={onClick}
     >

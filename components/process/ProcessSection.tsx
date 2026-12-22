@@ -8,7 +8,6 @@ import {
 import {
   SECTION_CONTAINER,
   SECTION_LABEL,
-  SECTION_LINK,
 } from "@/lib/section-styles";
 import { ProcessTimeline } from "./ProcessTimeline";
 
@@ -27,7 +26,7 @@ export function ProcessSection() {
 
           <Link
             href="#calculator"
-            className={`hidden shrink-0 lg:inline-flex lg:pb-1 ${SECTION_LINK}`}
+            className="zp-action min-h-12 items-center justify-center px-5 py-3 text-center text-sm font-semibold sm:text-base hidden shrink-0 lg:inline-flex"
           >
             Рассчитать стоимость →
           </Link>

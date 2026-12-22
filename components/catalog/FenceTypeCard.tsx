@@ -30,7 +30,7 @@ export function FenceTypeCard({ item }: { item: FenceCatalogItem }) {
         <Link
           href={`${item.href}#calculator`}
           aria-label={`Рассчитать стоимость — ${item.title}`}
-          className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#11783f] px-2 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0b6333] active:bg-[#094f2b] sm:text-base"
+          className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-xl zp-action px-2 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0b6333] active:bg-[#094f2b] sm:text-base"
         >
           <svg className="size-[18px] shrink-0 max-[359px]:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
             <rect x="4" y="2" width="16" height="20" rx="3" />

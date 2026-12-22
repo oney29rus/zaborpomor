@@ -8,7 +8,6 @@ import {
   FENCE_SECTION_PY,
   SECTION_CONTAINER,
   SECTION_CONTENT_MT,
-  SECTION_LINK,
   SECTION_TITLE,
 } from "@/lib/section-styles";
 
@@ -88,8 +87,8 @@ export function CityPricingSection({
           </p>
 
           <div className="mt-4">
-            <Link href="#calculator" className={SECTION_LINK}>
-              Получить точный расчёт →
+            <Link href="#calculator" className="zp-action min-h-12 items-center justify-center px-5 py-3 text-center text-sm font-semibold sm:text-base inline-flex">
+              Рассчитать стоимость →
             </Link>
           </div>
         </div>
