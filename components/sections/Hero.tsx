@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { formatPrice } from "@/lib/calculator/format";
-import { getCalculatorFenceTypesSortedByPrice } from "@/lib/calculator/prices";
+import { startingFencePrice } from "@/lib/pricing/fence-price-labels";
 import { CITIES, HERO_BENEFITS } from "@/lib/constants";
 import { SECTION_CONTAINER } from "@/lib/section-styles";
 import { WORK_IMAGES, WORK_IMAGE_ALTS } from "@/lib/works/assets";
@@ -27,7 +26,6 @@ function Icon({ name, className = "size-5" }: { name: keyof typeof icons; classN
 }
 
 export function Hero() {
-  const startingPrice = getCalculatorFenceTypesSortedByPrice()[0]?.pricePerMeter15;
   const action = "inline-flex min-h-13 items-center justify-center gap-2 rounded-xl px-3 text-base font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-text xl:px-5";
 
   return (
@@ -41,14 +39,12 @@ export function Hero() {
           <h1 id="home-title" className="mt-2 text-[clamp(1.875rem,9.65vw,3.5rem)] font-bold leading-[1.08] tracking-[-0.045em] text-[#12271b] lg:mt-4 lg:text-[clamp(2.85rem,4.5vw,3.75rem)]">
             Заборы под ключ
           </h1>
-          {startingPrice != null && (
-            <p className="mt-2 flex flex-wrap items-baseline gap-x-2 text-sm text-[#526059] max-[359px]:text-xs lg:mt-3 lg:gap-x-3 lg:text-base">
-              <strong className="text-[clamp(1.125rem,5.25vw,1.5rem)] leading-tight tracking-tight text-accent-text lg:text-[1.875rem]">
-                от {formatPrice(startingPrice)}/м
-              </strong>
-              с материалом и монтажом
-            </p>
-          )}
+          <p className="mt-2 flex flex-wrap items-baseline gap-x-2 text-sm text-[#526059] max-[359px]:text-xs lg:mt-3 lg:gap-x-3 lg:text-base">
+            <strong className="text-[clamp(1.125rem,5.25vw,1.5rem)] leading-tight tracking-tight text-accent-text lg:text-[1.875rem]">
+              {startingFencePrice}
+            </strong>
+            с материалом и монтажом
+          </p>
           <p className="mt-4 hidden max-w-[32rem] text-lg leading-relaxed text-[#526059] lg:block">
             Подберём материал, привезём образцы на замер и согласуем полную стоимость до начала работ.
           </p>

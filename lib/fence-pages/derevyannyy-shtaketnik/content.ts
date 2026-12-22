@@ -20,9 +20,9 @@ export const DEREVYANNY_SHTAKETNIK_PAGE: FencePageContent = {
   fenceTypeId: "derevyannyy-shtaketnik",
   seo: {
     title:
-      "Забор из деревянного штакетника под ключ — от 3 600 ₽/м | Заборы Поморья",
+      `Забор из деревянного штакетника под ключ — ${fencePriceFromLabel15("derevyannyy-shtaketnik")} | Заборы Поморья`,
     description:
-      "Установка заборов из деревянного штакетника в Архангельске, Северодвинске и Новодвинске. Цена от 3 600 ₽/м с материалом и монтажом. Расчёт стоимости и гарантия 24 месяца.",
+      `Установка заборов из деревянного штакетника в Архангельске, Северодвинске и Новодвинске. Цена ${fencePriceFromLabel15("derevyannyy-shtaketnik")} с материалом и монтажом. Расчёт стоимости и гарантия 24 месяца.`,
     canonicalPath: CANONICAL_PATH,
   },
   breadcrumbs: [
@@ -34,7 +34,7 @@ export const DEREVYANNY_SHTAKETNIK_PAGE: FencePageContent = {
     label: "ДЕРЕВЯННЫЙ ШТАКЕТНИК",
     title: "Забор из деревянного штакетника под ключ",
     description:
-      "Изготовим и установим деревянный штакетник в Архангельске, Северодвинске, Новодвинске и ближайших районах. Материал и монтаж — от 3 600 ₽/м.",
+      `Изготовим и установим деревянный штакетник в Архангельске, Северодвинске, Новодвинске и ближайших районах. Материал и монтаж — ${fencePriceFromLabel15("derevyannyy-shtaketnik")}.`,
     priceLabel: fencePriceFromLabel15("derevyannyy-shtaketnik"),
     priceCaption: "с материалом и монтажом",
     primaryCtaLabel: "Рассчитать стоимость",

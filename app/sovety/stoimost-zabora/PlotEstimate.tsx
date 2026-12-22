@@ -1,8 +1,8 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { formatPrice } from "@/lib/calculator/format";
-import { getCalculatorFenceTypesSortedByPrice, getPricePerMeter, LENGTH_MAX, LENGTH_MIN } from "@/lib/calculator/prices";
+import { lengthDiscountNote, lineLabel } from "@/lib/pricing/fence-price-labels";
+import { getCalculatorFenceTypesSortedByPrice, LENGTH_MAX, LENGTH_MIN } from "@/lib/calculator/prices";
 import { CalculatorWidget } from "@/components/calculator/CalculatorWidget";
 
 const sides = ["Фасад", "Справа", "Задняя сторона", "Слева"];
@@ -51,12 +51,12 @@ export function PlotEstimate() {
         {valid ? `Длина ограждения — ${length} м` : `Проверьте длины сторон. Общая длина от ${LENGTH_MIN} до ${LENGTH_MAX} м.`}
       </p>
       {valid && <>
-        <p className="mt-1 text-sm">Высота 1,8 м, с материалом и монтажом, без ворот и дополнительных опций.</p>
+        <p className="mt-1 text-sm">Высота 1,8 м, с материалом и монтажом, без ворот и дополнительных опций. {lengthDiscountNote}</p>
         <dl className="my-4 divide-y divide-[#dce8df] rounded-xl bg-white px-3 sm:px-5">
           {getCalculatorFenceTypesSortedByPrice().map(item => (
             <div key={item.id} className="flex flex-wrap items-center justify-between gap-x-2 py-3 text-sm sm:text-base">
               <dt>{item.label}</dt>
-              <dd className="font-semibold text-accent-text">от {formatPrice(getPricePerMeter(item.id, 1.8) * length)}</dd>
+              <dd className="font-semibold text-accent-text">{lineLabel(item.id, 1.8, length)}</dd>
             </div>
           ))}
         </dl>

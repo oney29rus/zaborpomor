@@ -1,4 +1,4 @@
-import type { FenceHeight, FenceTypeConfig, FenceTypeId, GapOption } from "./types";
+import type { FenceHeight, FenceTypeConfig, FenceTypeId, GapOption, PriceRange } from "./types";
 
 /**
  * Централизованный конфигурационный файл цен.
@@ -185,8 +185,30 @@ export function getPricePerMeter(
   return price18 + HEIGHT_20_SURCHARGE_PER_METER;
 }
 
-export function formatPricePerMeterLabel(amount: number): string {
-  return `от ${amount.toLocaleString("ru-RU")} ₽/м`;
+// Отклонение от базовой цены за метр. Доплаты применяются к обеим границам.
+const RANGE_PER_METER: Record<FenceTypeId, number> = {
+  profnastil: 400,
+  metalloshtaketnik: 400,
+  "derevyannyy-shtaketnik": 400,
+  "3d-setka": 300,
+  "svarka-setka": 300,
+  "svarka-setka-pvh": 300,
+  "shtaketnik-shahmatka": 0,
+  karkas: 0,
+};
+
+export function getMeterRange(id: FenceTypeId, height: FenceHeight, extra = 0): PriceRange {
+  const base = getPricePerMeter(id, height) + extra;
+  const delta = RANGE_PER_METER[id];
+  return { min: base - delta, max: base + delta };
+}
+
+export function lineRange(rate: PriceRange, meters: number, fixed = 0): PriceRange {
+  return { min: rate.min * meters + fixed, max: rate.max * meters + fixed };
+}
+
+export function addRanges(a: PriceRange, b: PriceRange): PriceRange {
+  return { min: a.min + b.min, max: a.max + b.max };
 }
 
 export function formatCalculatorSurchargeLabel(amount: number): string {

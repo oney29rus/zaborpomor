@@ -21,6 +21,8 @@ import {
   getMetalloshtaketnikGapSurchargePerMeter,
 
   getPricePerMeter,
+  getMeterRange,
+  lineRange,
 
 } from "./prices";
 
@@ -209,9 +211,15 @@ export function calculateFenceCost(params: CalculatorParams): CalculatorResult {
 
 
 
+  const meterRange = getMeterRange(
+    effectiveFenceType, params.height, addonPerMeter + gapSurchargePerMeter,
+  );
+
   return {
 
     kind: "priced",
+    meterRange,
+    totalRange: lineRange(meterRange, params.length, gateCost + gateAutomationCost + wicketCost),
 
     total,
 

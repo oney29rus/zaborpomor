@@ -1,10 +1,10 @@
 "use client";
 
-import { formatPrice } from "@/lib/calculator/format";
-import { getFenceTypeConfig } from "@/lib/calculator/prices";
-import type { MetallVariant } from "@/lib/calculator/types";
+import { meterLabel } from "@/lib/pricing/fence-price-labels";
+import type { FenceHeight, MetallVariant } from "@/lib/calculator/types";
 
 type MetallVariantSelectorProps = {
+  height: FenceHeight;
   value: MetallVariant;
   onChange: (value: MetallVariant) => void;
   compactMobile?: boolean;
@@ -28,6 +28,7 @@ const VARIANT_OPTIONS: {
 ];
 
 export function MetallVariantSelector({
+  height,
   value,
   onChange,
   compactMobile = false,
@@ -36,9 +37,6 @@ export function MetallVariantSelector({
     <div className={`grid ${compactMobile ? "grid-cols-2 gap-1.5" : "gap-3 sm:grid-cols-2"}`}>
       {VARIANT_OPTIONS.map((option) => {
         const isActive = value === option.id;
-        const basePrice =
-          getFenceTypeConfig(option.fenceTypeId).pricePerMeter15 ?? 0;
-
         return (
           <button
             key={option.id}
@@ -57,7 +55,7 @@ export function MetallVariantSelector({
               {option.label}
             </span>
             <span className="mt-0.5 block text-xs text-muted">
-              от {formatPrice(basePrice)}/м
+              {meterLabel(option.fenceTypeId, height)}
             </span>
           </button>
         );

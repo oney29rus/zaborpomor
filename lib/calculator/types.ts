@@ -39,7 +39,11 @@ export type CalculatorBreakdown = {
   wicketCost: number;
 };
 
+export type PriceRange = { min: number; max: number };
+
 export type PricedResult = {
+  meterRange: PriceRange;
+  totalRange: PriceRange;
   kind: "priced";
   total: number;
   breakdown: CalculatorBreakdown;

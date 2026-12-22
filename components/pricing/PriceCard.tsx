@@ -21,8 +21,9 @@ export function PriceCard({ plan, compactMobile = false }: PriceCardProps) {
         {title}
       </h3>
 
-      <p className="mt-0.5 text-base font-bold tracking-tight text-foreground lg:mt-1.5 lg:text-xl">
+      <p className="mt-0.5 text-[clamp(0.75rem,3.5vw,1rem)] font-bold tracking-tight text-foreground lg:mt-1.5 lg:text-xl">
         {priceLabel}
+        <span className="block text-xs font-normal tracking-normal text-muted">при высоте 1,5 м</span>
       </p>
 
       <p className="mt-0.5 hidden text-sm leading-snug text-muted lg:mt-1.5 lg:block">

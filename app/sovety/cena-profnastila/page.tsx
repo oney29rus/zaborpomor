@@ -1,10 +1,11 @@
+import { lineLabel, meterLabel } from "@/lib/pricing/fence-price-labels";
 import Image from "next/image";
 import Link from "next/link";
 import { CalculatorWidget } from "@/components/calculator/CalculatorWidget";
 import { getFencePageCalculatorConfig } from "@/lib/calculator/config";
 import { formatHeightValue, formatPrice } from "@/lib/calculator/format";
 import {
-  FENCE_HEIGHTS, getPricePerMeter, SWING_GATE_CALCULATOR_SURCHARGE as swing,
+  FENCE_HEIGHTS, SWING_GATE_CALCULATOR_SURCHARGE as swing,
   PROFNASTIL_DOUBLE_SIDED_SURCHARGE_PER_METER as paint, PROFNASTIL_P_PLANK_SURCHARGE_PER_METER as trim,
 } from "@/lib/calculator/prices";
 import { WORK_IMAGES, WORK_IMAGE_ALTS } from "@/lib/works/assets";
@@ -13,22 +14,21 @@ import { Guide, Topic, guideMetadata } from "../Guide";
 export const metadata = guideMetadata("sheet");
 
 export default function Sheet() {
-  const base = 30 * getPricePerMeter("profnastil", 1.8);
+  const base = (extra = 0) => lineLabel("profnastil", 1.8, 30, extra);
   return <Guide name="sheet" related={["offers", "materials"]} intro={<>
-    В Архангельске 30 м профнастила высотой 1,8 м с материалами и установкой стоят от <strong>{formatPrice(base)}</strong>.
-    С распашными воротами шириной 4 м на этой же линии — от <strong>{formatPrice(base + swing)}</strong>.
+    В Архангельске 30 м профнастила высотой 1,8 м с материалами и установкой стоят <strong>{base()}</strong>.
+    С распашными воротами шириной 4 м на этой же линии — <strong>{base(swing)}</strong>.
     Калитка, демонтаж и подготовка участка в пример не входят.
   </>}>
     <a className="mt-4 inline-flex min-h-12 items-center rounded-xl bg-[#11683b] px-5 font-semibold text-white" href="#calculator">Рассчитать свою длину ↓</a>
     <h2 className="mt-8 text-2xl font-bold">Цена под ключ без ворот</h2>
     <div className="mt-4 grid gap-3 sm:grid-cols-3">
       {FENCE_HEIGHTS.map(h => {
-        const rate = getPricePerMeter("profnastil", h);
         return <section key={h} className="rounded-2xl border border-border bg-white p-4">
-          <h3 className="flex flex-wrap justify-between gap-2 font-semibold"><span>Высота {formatHeightValue(h)} м</span><span className="text-accent-text">от {formatPrice(rate)}/м</span></h3>
+          <h3 className="flex flex-wrap justify-between gap-2 font-semibold"><span>Высота {formatHeightValue(h)} м</span><span className="text-accent-text">{meterLabel("profnastil", h)}</span></h3>
           <dl className="mt-2 divide-y divide-border">
             {[30,50,100].map(n => <div className="flex flex-wrap justify-between gap-1 py-2" key={n}>
-              <dt>{n} м</dt><dd className="font-semibold">от {formatPrice(rate*n)}</dd>
+              <dt>{n} м</dt><dd className="font-semibold">{lineLabel("profnastil", h, n)}</dd>
             </div>)}
           </dl>
         </section>;
@@ -46,7 +46,7 @@ export default function Sheet() {
     </figure>
     <Topic title="Как учесть въезд на фасаде длиной 30 м">
       <p>Если от угла до угла 30 м и внутри линии будет проём 4 м, введите 30 м и выберите ворота. Калькулятор прибавит {formatPrice(swing)} за распашной вариант. Цена отдельного заказа ворот считается иначе.</p>
-      <p>С двумя вариантами отделки и распашными воротами получится от <strong>{formatPrice(base+30*(paint+trim)+swing)}</strong>. Для расчёта ниже мы оставили только ворота. Опции отделки можно включать по одной и сразу видеть разницу.</p>
+      <p>С двумя вариантами отделки и распашными воротами получится <strong>{base(30*(paint+trim)+swing)}</strong>. Для расчёта ниже мы оставили только ворота. Опции отделки можно включать по одной и сразу видеть разницу.</p>
     </Topic>
     <section id="calculator" className="mt-7 scroll-mt-24 rounded-2xl bg-[#edf6ef] px-3 py-5 sm:p-6">
       <h2 className="mb-4 text-2xl font-bold">Рассчитайте забор из профлиста</h2>

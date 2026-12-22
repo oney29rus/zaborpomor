@@ -1,17 +1,29 @@
 "use client";
 
+import { lengthDiscountNote } from "@/lib/pricing/fence-price-labels";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { TrackedPhoneLink } from "@/components/leads/TrackedPhoneLink";
 import type { CalculatorParameterFlags } from "@/lib/calculator/config";
-import { canShowPricePerMeter } from "@/lib/calculator/display";
-import { formatPrice } from "@/lib/calculator/format";
+import { formatRange } from "@/lib/calculator/format";
 import type {
   CalculatorParams,
   CalculatorResult as CalculatorResultType,
 } from "@/lib/calculator/types";
 import { buildCalculatorSummaryLine } from "@/lib/leads/format-calculator-lead";
 import { CalculatorSubmitForm } from "./CalculatorSubmitForm";
+
+const meshNote = "У сетки на цену также влияет толщина прутка.";
+const picketNote = "У штакетника учитываем толщину планок и окраску с одной или двух сторон.";
+const materialNotes: Partial<Record<CalculatorParams["fenceType"], string>> = {
+  profnastil: "Учитываем толщину профлиста, окраску с одной или двух сторон и наличие П‑образной планки по верхнему краю.",
+  metalloshtaketnik: picketNote,
+  "shtaketnik-shahmatka": picketNote,
+  "derevyannyy-shtaketnik": picketNote,
+  "3d-setka": meshNote,
+  "svarka-setka": meshNote,
+  "svarka-setka-pvh": meshNote,
+};
 
 type CalculatorResultProps = {
   params: CalculatorParams;
@@ -28,9 +40,6 @@ export function CalculatorResult({
 }: CalculatorResultProps) {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const formAnchorRef = useRef<HTMLDivElement>(null);
-
-  const showPricePerMeter =
-    result.kind === "priced" && canShowPricePerMeter(result);
 
   const shellClass = compactMobile
     ? "mt-4 border-t border-border pt-4"
@@ -58,28 +67,18 @@ export function CalculatorResult({
       <p
         className={`font-medium text-muted ${compactMobile ? "text-xs lg:text-sm" : "text-sm"}`}
       >
-        Ориентировочная стоимость
+        Ориентировочная стоимость до скидки
       </p>
 
       {result.kind === "priced" ? (
-        <>
-          <p
-            className={`font-bold leading-none tracking-tight text-foreground ${
-              compactMobile
-                ? "mt-1 text-[1.75rem] lg:mt-2 lg:text-[2rem]"
-                : "mt-2 text-[clamp(1.875rem,4vw,2.25rem)] lg:text-[2rem]"
-            }`}
-          >
-            {formatPrice(result.total)}
+        <div aria-live="polite" aria-atomic="true">
+          <p className="mt-1 text-[clamp(1.25rem,6.3vw,1.75rem)] font-bold leading-tight tracking-tight text-foreground">
+            {formatRange(result.totalRange)}
           </p>
-          {showPricePerMeter && (
-            <p
-              className={`text-muted ${compactMobile ? "mt-0.5 hidden text-sm lg:mt-1.5 lg:block lg:text-[0.9375rem]" : "mt-1.5 text-sm lg:text-[0.9375rem]"}`}
-            >
-              ≈ {formatPrice(result.pricePerMeter)}/м
-            </p>
-          )}
-        </>
+          <p className="mt-1 text-sm font-semibold text-accent-text">
+            {formatRange(result.meterRange)}/м{params.gateType !== "none" && " без ворот"}
+          </p>
+        </div>
       ) : (
         <p className="mt-2 text-[clamp(1.5rem,4vw,1.875rem)] font-bold leading-tight tracking-tight text-foreground">
           {result.message}
@@ -92,12 +91,23 @@ export function CalculatorResult({
         {summaryLine}
       </p>
 
-      <p
-        className={`leading-relaxed text-muted ${compactMobile ? "mt-1 hidden text-xs lg:mt-3 lg:block lg:text-sm" : "mt-3 text-xs lg:text-sm"}`}
-      >
-        Предварительный расчёт. Точная стоимость зависит от участка и
-        комплектации.
-      </p>
+      {params.hasWicket && <p className="mt-1 text-sm">Калитку рассчитаем отдельно.</p>}
+
+      <div className="mt-3 rounded-xl bg-[#eff7f1] px-3.5 py-3 text-sm leading-snug text-[#254631]">
+        <p>Цена зависит от комплектации. {lengthDiscountNote}</p>
+        <details className="mt-2">
+          <summary className="cursor-pointer font-semibold text-accent-text">
+            Что влияет на цену?
+          </summary>
+          <p className="mt-2">
+            С учётом грунта и высоты забора подберём длину столбов (3–5 м),
+            толщину стенки и расстояние между столбами. От толщины стенки зависит срок службы забора.
+          </p>
+          {materialNotes[params.fenceType] && (
+            <p className="mt-2">{materialNotes[params.fenceType]}</p>
+          )}
+        </details>
+      </div>
 
       <div className={compactMobile ? "mt-3 lg:mt-4" : "mt-4"}>
         {!isFormOpen ? (

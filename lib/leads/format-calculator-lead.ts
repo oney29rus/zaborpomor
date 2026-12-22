@@ -5,7 +5,7 @@ import {
   formatGateType,
   formatHeightValue,
   formatMetallVariant,
-  formatPrice,
+  formatRange,
 } from "@/lib/calculator/format";
 import type {
   CalculatorParams,
@@ -109,7 +109,7 @@ export function buildCalculatorLeadData(
       params.gateType === "sliding" && params.hasGateAutomation,
     estimatedCost: result.kind === "priced" ? result.total : null,
     estimatedCostLabel:
-      result.kind === "priced" ? formatPrice(result.total) : null,
+      result.kind === "priced" ? `${formatRange(result.totalRange)} до скидки` : null,
     summaryLine: buildCalculatorSummaryLine(params, parameterFlags),
   };
 }

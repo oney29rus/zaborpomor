@@ -1,9 +1,10 @@
 "use client";
 
+import { lengthDiscountNote } from "@/lib/pricing/fence-price-labels";
 import { useState } from "react";
 import { LeadForm } from "@/components/cta/LeadForm";
-import { formatHeightValue, formatPrice } from "@/lib/calculator/format";
-import { FENCE_HEIGHTS, getPricePerMeter, LENGTH_MIN, LENGTH_MAX } from "@/lib/calculator/prices";
+import { formatHeightValue, formatPrice, formatRange } from "@/lib/calculator/format";
+import { FENCE_HEIGHTS, getPricePerMeter, addRanges, getMeterRange, lineRange, LENGTH_MIN, LENGTH_MAX } from "@/lib/calculator/prices";
 import type { FenceHeight } from "@/lib/calculator/types";
 import type { CalculatorLeadData } from "@/lib/leads/types";
 
@@ -29,6 +30,11 @@ export function CompareFence() {
     : !front || solid > length ? `Укажите от 0 до ${length} м профлиста.` : "";
   const sheetRate = getPricePerMeter("profnastil", height);
   const meshRate = getPricePerMeter(mesh, height);
+  const sheetRange = getMeterRange("profnastil", height);
+  const meshRange = getMeterRange(mesh, height);
+  const frontRange = lineRange(sheetRange, solid);
+  const openRange = lineRange(meshRange, open);
+  const estimate = formatRange(addRanges(frontRange, openRange));
   const total = solid * sheetRate + open * meshRate;
   const saved = length * sheetRate - total;
   const parts = [solid && `Профнастил — ${solid} м`, open && `${label} — ${open} м`].filter(Boolean).join(", ");
@@ -36,7 +42,7 @@ export function CompareFence() {
     fenceType: !open ? "profnastil" : !solid ? mesh : "combined",
     fenceTypeLabel: !open ? "Профнастил" : !solid ? label : "Профнастил и сетка",
     executionVariant: parts, gap: null, length, height, gateType: "none", gateTypeLabel: "Без ворот",
-    hasGateAutomation: false, hasWicket: false, estimatedCost: total, estimatedCostLabel: formatPrice(total),
+    hasGateAutomation: false, hasWicket: false, estimatedCost: total, estimatedCostLabel: `${estimate} до скидки`,
     summaryLine: `${parts}. Высота ${formatHeightValue(height)} м, без ворот и калитки`,
   };
 
@@ -73,21 +79,21 @@ export function CompareFence() {
               <div className="mt-2 flex flex-wrap justify-between gap-2 text-sm font-medium">
                 <span className="text-[#374751]">Профлист · {solid} м</span><span className="text-[#11653a]">Сетка · {open} м</span>
               </div>
-              <p className="mt-4 text-sm">Если закрыть все {length} м профлистом — от <strong>{formatPrice(length*sheetRate)}</strong>. Если выбрать только сетку — от <strong>{formatPrice(length*meshRate)}</strong>.</p>
+              <p className="mt-4 text-sm">Если закрыть все {length} м профлистом — <strong>{formatRange(lineRange(sheetRange, length))}</strong>. Если выбрать только сетку — <strong>{formatRange(lineRange(meshRange, length))}</strong>.</p>
             </>}
           </div>
         </div>
         {!error && <div className="min-w-0 rounded-2xl bg-white p-4 sm:p-5">
           <div role="status">
             <p className="text-sm font-medium">Ваш вариант с установкой · {length} м</p>
-            <p className="mt-1 text-3xl font-bold tracking-tight text-[#115f36]">от {formatPrice(total)}</p>
+            <p className="mt-1 text-[clamp(1.125rem,5.5vw,1.625rem)] font-bold tracking-tight text-[#115f36]">{estimate}</p>
             <dl className="mt-3 divide-y divide-border text-sm">
-              {solid>0 && <div className={row}><dt>Профлист · {solid} × {formatPrice(sheetRate)}</dt><dd className="font-semibold">{formatPrice(solid*sheetRate)}</dd></div>}
-              {open>0 && <div className={row}><dt>{label} · {open} × {formatPrice(meshRate)}</dt><dd className="font-semibold">{formatPrice(open*meshRate)}</dd></div>}
+              {solid>0 && <div className={row}><dt>Профлист · {solid} м</dt><dd className="font-semibold">{formatRange(frontRange)}</dd></div>}
+              {open>0 && <div className={row}><dt>{label} · {open} м</dt><dd className="font-semibold">{formatRange(openRange)}</dd></div>}
             </dl>
-            {saved>0 && <p className="mt-2 rounded-lg bg-[#eff7f1] p-3 text-sm font-semibold text-[#115f36]">На {formatPrice(saved)} дешевле сплошного профлиста той же высоты</p>}
+            {saved>0 && <p className="mt-2 rounded-lg bg-[#eff7f1] p-3 text-sm font-semibold text-[#115f36]">По базовым ценам экономия составит {formatPrice(saved)} по сравнению со сплошным профлистом</p>}
           </div>
-          <p className="mt-3 text-sm text-[#48574e]">Без ворот, калитки и дополнительных работ. Передадим размеры и материалы вместе с заявкой. Точную сумму уточним на замере.</p>
+          <p className="mt-3 text-sm text-[#48574e]">Без ворот, калитки и дополнительных работ. {lengthDiscountNote}</p>
           <LeadForm className="mt-3" submitLabel="Уточнить смету" calculator={data} />
         </div>}
       </div>

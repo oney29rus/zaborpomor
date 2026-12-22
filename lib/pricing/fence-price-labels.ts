@@ -1,12 +1,16 @@
-import type { FenceTypeId } from "@/lib/calculator/types";
+import { formatEstimate, formatPrice } from "@/lib/calculator/format";
+import type { FenceHeight, FenceTypeId } from "@/lib/calculator/types";
 import {
   formatCalculatorSurchargeLabel,
-  formatPricePerMeterLabel,
-  getPricePerMeter,
+  getMeterRange,
+  lineRange,
   SWING_GATE_CALCULATOR_SURCHARGE,
   SLIDING_GATE_CALCULATOR_SURCHARGE,
   GATE_AUTOMATION_NICE_PRICE,
 } from "@/lib/calculator/prices";
+
+export const lengthDiscountNote =
+  "Скидка зависит от общей длины забора. Её размер и итоговую цену уточним на бесплатном замере.";
 
 export const FENCE_HEIGHTS_SPEC_LABEL = "1,5 / 1,8 / 2,0 м";
 
@@ -15,16 +19,26 @@ export type FencePricingRow = {
   value: string;
 };
 
+export function meterLabel(id: FenceTypeId, height: FenceHeight): string {
+  return `${formatEstimate(getMeterRange(id, height))}/м`;
+}
+
+export function lineLabel(id: FenceTypeId, height: FenceHeight, meters: number, fixed = 0): string {
+  return formatEstimate(lineRange(getMeterRange(id, height), meters, fixed));
+}
+
+export const startingFencePrice = `от ${formatPrice(getMeterRange("svarka-setka", 1.5).min)}/м`;
+
 export function fencePriceFromLabel15(fenceTypeId: FenceTypeId): string {
-  return formatPricePerMeterLabel(getPricePerMeter(fenceTypeId, 1.5));
+  return meterLabel(fenceTypeId, 1.5);
 }
 
 export function fencePriceFromLabel18(fenceTypeId: FenceTypeId): string {
-  return formatPricePerMeterLabel(getPricePerMeter(fenceTypeId, 1.8));
+  return meterLabel(fenceTypeId, 1.8);
 }
 
 export function fencePriceFromLabel20(fenceTypeId: FenceTypeId): string {
-  return formatPricePerMeterLabel(getPricePerMeter(fenceTypeId, 2.0));
+  return meterLabel(fenceTypeId, 2.0);
 }
 
 /** Компактная подпись с ценами для всех трёх высот. */
@@ -32,7 +46,7 @@ export function fencePriceNoteForAllHeights(fenceTypeId: FenceTypeId): string {
   return `${fencePriceFromLabel15(fenceTypeId)} при 1,5 м, ${fencePriceFromLabel18(fenceTypeId)} при 1,8 м, ${fencePriceFromLabel20(fenceTypeId)} при 2,0 м`;
 }
 
-/** Подпись минимальной цены с явной высотой 1,5 м. */
+/** Диапазон цен с явной высотой 1,5 м. */
 export function fencePriceNoteAtHeight15(fenceTypeId: FenceTypeId): string {
   return `${fencePriceFromLabel15(fenceTypeId)} при высоте 1,5 м`;
 }

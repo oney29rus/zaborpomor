@@ -1,8 +1,9 @@
+import { lineLabel } from "@/lib/pricing/fence-price-labels";
 import Link from "next/link";
 import { getWorkProjectBySlug } from "@/lib/works/projects";
 import { MONTAZH_IZ_MATERIALA_HREF, MONTAZH_IZ_MATERIALA_RANGE_LABEL } from "@/lib/services/mount-only";
 import { formatPrice } from "@/lib/calculator/format";
-import { PROFNASTIL_DOUBLE_SIDED_SURCHARGE_PER_METER, PROFNASTIL_P_PLANK_SURCHARGE_PER_METER, getPricePerMeter, METALLOSHTAKETNIK_GAP_2CM_SURCHARGE_PER_METER, SLIDING_GATE_CALCULATOR_SURCHARGE } from "@/lib/calculator/prices";
+import { PROFNASTIL_DOUBLE_SIDED_SURCHARGE_PER_METER, PROFNASTIL_P_PLANK_SURCHARGE_PER_METER, METALLOSHTAKETNIK_GAP_2CM_SURCHARGE_PER_METER, SLIDING_GATE_CALCULATOR_SURCHARGE } from "@/lib/calculator/prices";
 import { SECTION_CONTAINER } from "@/lib/section-styles";
 import { normalizeInternalPath } from "@/lib/urls";
 import type { FenceHeight, FenceTypeId } from "@/lib/calculator/types";
@@ -117,10 +118,10 @@ export function LocalEstimates({ path }: { path: string }) {
         <p className="mt-3 max-w-3xl leading-relaxed">{example.intro}</p>
         <dl className="mt-5 grid gap-2 sm:grid-cols-3 sm:gap-4">
           {example.rows.map(([label, id, extra = 0, height = example.height]) => (
-            <div key={id + label} className="flex items-center justify-between gap-3 rounded-xl border border-[#dce8de] bg-white p-4 sm:flex-col sm:items-start">
+            <div key={id + label} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#dce8de] bg-white p-4 sm:flex-col sm:items-start">
               <dt className="text-sm font-medium sm:text-base">{label}</dt>
               <dd className="shrink-0 font-bold text-accent-text sm:text-xl">
-                от {formatPrice(example.length * getPricePerMeter(id, height) + extra)}
+                {lineLabel(id, height, example.length, extra)}
               </dd>
             </div>
           ))}

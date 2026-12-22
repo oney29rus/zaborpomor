@@ -151,6 +151,7 @@ export function CalculatorWidget({
               compactMobile={compactMobile}
             />
             <FenceTypeSelector
+              height={params.height}
               value={params.fenceType}
               allowedTypes={config.allowedFenceTypes}
               variant={fenceSelectorVariant}
@@ -182,6 +183,7 @@ export function CalculatorWidget({
             <div>
               <CalculatorPanelHeader step="01" title="Тип сетки" />
               <FenceTypeSelector
+                height={params.height}
                 value={params.fenceType}
                 allowedTypes={config.allowedFenceTypes}
                 variant={fenceSelectorVariant}

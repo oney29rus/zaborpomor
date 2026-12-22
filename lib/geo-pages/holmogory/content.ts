@@ -1,3 +1,4 @@
+import { startingFencePrice } from "@/lib/pricing/fence-price-labels";
 import { WORK_IMAGE_ALTS, WORK_IMAGES } from "@/lib/works/assets";
 import { MONTAZH_IZ_MATERIALA_RANGE_LABEL } from "@/lib/services/mount-only";
 import type { CityPageContent } from "@/lib/geo-pages/types";
@@ -20,7 +21,7 @@ export const HOLMOGORY_PAGE: CityPageContent = {
     title: "Заборы под ключ\nв Холмогорах и Холмогорском районе",
     description:
       "Изготавливаем и устанавливаем заборы для частных домов, дач и участков в Холмогорах, деревнях и СНТ Холмогорского района.",
-    priceLabel: "от 2 400 ₽/м",
+    priceLabel: startingFencePrice,
     priceCaption: "материал + монтаж",
     primaryCtaLabel: "Рассчитать стоимость",
     primaryCtaHref: "#calculator",
@@ -113,7 +114,7 @@ export const HOLMOGORY_PAGE: CityPageContent = {
         id: "cost",
         question: "Сколько стоит забор под ключ в Холмогорах?",
         answer:
-          "Стоимость зависит от материала, длины, высоты и комплектации. Ориентир — от 2 400 ₽/м с материалом и монтажом. Точнее — в калькуляторе или после уточнения параметров участка.",
+          `Стоимость зависит от материала, длины, высоты и комплектации. Ориентир — ${startingFencePrice} с материалом и монтажом. Точнее — в калькуляторе или после уточнения параметров участка.`,
       },
       {
         id: "types",

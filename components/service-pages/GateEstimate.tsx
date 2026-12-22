@@ -1,10 +1,11 @@
 "use client";
 
+import { lengthDiscountNote } from "@/lib/pricing/fence-price-labels";
 import { useState } from "react";
 import { calculateFenceCost } from "@/lib/calculator/calculate";
-import { formatHeightValue, formatPrice } from "@/lib/calculator/format";
+import { formatHeightValue, formatPrice, formatRange } from "@/lib/calculator/format";
 import {
-  FENCE_HEIGHTS, getCalculatorFenceTypes, LENGTH_MIN, LENGTH_MAX,
+  lineRange, FENCE_HEIGHTS, getCalculatorFenceTypes, LENGTH_MIN, LENGTH_MAX,
   SLIDING_GATE_STANDALONE_FROM, SWING_GATE_STANDALONE_FROM,
   GATE_AUTOMATION_NICE_PRICE,
 } from "@/lib/calculator/prices";
@@ -87,16 +88,16 @@ export function GateEstimate({ sliding, automation }: {
               ) : (
                 <>
                   <p className="text-sm font-medium text-muted">{bundle ? "Забор с воротами" : "Ворота под ключ"}{drive > 0 && " и автоматика"}</p>
-                  <p className="mt-1 text-3xl font-bold tracking-tight text-accent-text">от {formatPrice(result?.total ?? standalone + drive)}</p>
+                  <p className="mt-1 text-[clamp(1.125rem,5.4vw,1.625rem)] font-bold tracking-tight text-accent-text">{result ? formatRange(result.totalRange) : `от ${formatPrice(standalone + drive)}`}</p>
                   <dl className="mt-4 grid gap-2 border-t border-border pt-3 text-sm">
-                    {result && <div className="flex flex-wrap justify-between gap-1"><dt>{meters} м × {formatPrice(result.pricePerMeter)}/м</dt><dd>{formatPrice(result.breakdown.fenceLineCost)}</dd></div>}
+                    {result && <div className="flex flex-wrap justify-between gap-1"><dt>{meters} м × {formatRange(result.meterRange)}/м</dt><dd>{formatRange(lineRange(result.meterRange, meters))}</dd></div>}
                     <div className="flex flex-wrap justify-between gap-1"><dt>{bundle ? "Доплата за ворота" : "Ворота 4 м"}</dt><dd>{formatPrice(result?.breakdown.gateCost ?? standalone)}</dd></div>
                     {drive > 0 && <div className="flex flex-wrap justify-between gap-1"><dt>Автоматика Nice</dt><dd>{formatPrice(drive)}</dd></div>}
                   </dl>
                 </>
               )}
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-muted">Калитку и дополнительные работы считаем отдельно. Итог зависит от заполнения и условий монтажа.</p>
+            <p className="mt-4 text-sm leading-relaxed text-muted">Калитку и дополнительные работы считаем отдельно. {bundle ? lengthDiscountNote : "Итог зависит от заполнения и условий монтажа."}</p>
             <a href="#request" className="mt-4 flex min-h-12 items-center justify-center rounded-xl bg-[#11683b] px-3 py-2 text-center font-semibold text-white">Записаться на бесплатный замер</a>
           </div>
         </div>
