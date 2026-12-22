@@ -1,4 +1,44 @@
 const drawings = {
+  privacy: (
+    <>
+      <path d="M5 34Q36-5 67 34 36 73 5 34Z" fill="white"/>
+      <circle cx="36" cy="34" r="13" fill="#8bd4a7"/>
+      <circle cx="36" cy="34" r="6" fill="#104b36"/>
+      <path d="M12 9l48 50" stroke="white" strokeWidth="9"/>
+      <path d="M12 9l48 50" strokeWidth="5"/>
+    </>
+  ),
+  house: (
+    <>
+      <path d="M14 56V29l22-19 22 19v27Z" fill="#fff"/>
+      <path d="m7 30 29-24 29 24-4 5L36 15 11 35Z" fill="#ffca63"/>
+      <path d="M30 32h12v12H30Z" fill="#98dabc"/>
+      {[8,20,32,44,56].map(x=><path key={x} d={`M${x} 60V48l4-4 4 4v12Z`} fill="#68b48b"/>)}
+    </>
+  ),
+  colors: (
+    <>
+      {["#384555","#af613e","#168254","#ffcb64"].map((fill,i)=>(
+        <g key={fill} transform={`rotate(${i*28} 18 52)`}>
+          <rect x="10" y="6" width="16" height="54" rx="4" fill={fill}/>
+          <path d="M11 21h14m-14 13h14" stroke="#fff" strokeWidth="1.5"/>
+        </g>
+      ))}
+      <circle cx="18" cy="52" r="3" fill="white"/>
+    </>
+  ),
+  wind: (
+    <>
+      <circle cx="48" cy="19" r="13" fill="#ffca63"/>
+      <path d="M7 27h21a8 8 0 1 0-8-8M11 37h45a8 8 0 1 0-4-15M7 47h29a8 8 0 1 1-8 8" fill="none" strokeWidth="4"/>
+    </>
+  ),
+  fence: (
+    <>
+      <path d="M7 28h58v6H7Zm0 16h58v6H7Z" fill="#ffca63"/>
+      {[10,24,38,52].map(x=><path key={x} d={`M${x} 57V19l5-6 5 6v38Z`} fill="#8dd3a8"/>)}
+    </>
+  ),
   factory: (
     <>
       <path d="M51 35V12h9l2 35" fill="#6fba94" />

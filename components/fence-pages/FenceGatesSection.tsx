@@ -1,3 +1,4 @@
+import { GateArt } from "./GateArt";
 import Link from "next/link";
 import type { FencePageGateOption } from "@/lib/fence-pages/types";
 import {
@@ -15,34 +16,22 @@ type FenceGatesSectionProps = {
 };
 
 function GateCard({ item }: { item: FencePageGateOption }) {
-  const content = (
-    <>
-      <h3 className="text-base font-semibold text-foreground">{item.title}</h3>
-      <p className="mt-2 text-sm leading-relaxed text-muted">
-        {item.description}
-      </p>
-      {item.priceNote ? (
-        <p className="mt-2 text-sm font-semibold text-foreground/90">
-          {item.priceNote}
-        </p>
-      ) : null}
-    </>
-  );
-
-  if (item.href && item.published) {
-    return (
-      <Link
-        href={item.href}
-        className="block rounded-xl border border-border bg-surface px-4 py-4 transition-colors hover:border-muted lg:px-5 lg:py-5"
-      >
-        {content}
-      </Link>
-    );
-  }
-
+  const href = item.published && item.href;
   return (
-    <article className="rounded-xl border border-border bg-surface px-4 py-4 lg:px-5 lg:py-5">
-      {content}
+    <article className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#dae7df] bg-white shadow-sm">
+      <GateArt title={item.title} />
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
+        <h3 className="text-lg font-bold tracking-tight text-[#12271b]">{item.title}</h3>
+        <p className="mt-1.5 text-sm leading-relaxed text-[#485b50]">{item.description}</p>
+        <div className="mt-auto pt-3">
+          {item.priceNote && <p className="text-sm font-semibold text-[#116139]">{item.priceNote}</p>}
+          {href && (
+            <Link href={href} aria-label={`Подробнее — ${item.title}`} className="zp-more mt-4 before:absolute before:inset-0">
+              Подробнее
+            </Link>
+          )}
+        </div>
+      </div>
     </article>
   );
 }

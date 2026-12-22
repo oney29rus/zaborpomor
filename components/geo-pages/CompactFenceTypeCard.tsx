@@ -52,9 +52,9 @@ export function CompactFenceTypeCard({ item }: CompactFenceTypeCardProps) {
 
         <Link
           href={item.href}
-          className="zp-detail mt-auto"
+          className="zp-more mt-auto"
         >
-          Подробнее →
+          Подробнее
         </Link>
       </div>
     </article>

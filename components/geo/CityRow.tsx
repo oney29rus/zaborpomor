@@ -20,17 +20,11 @@ export function CityRow({ city }: CityRowProps) {
           {city.name}
         </h3>
         <p className="mt-0.5 text-sm text-muted">{city.tagline}</p>
-        <span className="mt-2 inline-flex text-sm font-semibold text-foreground transition-colors group-hover:text-accent">
-          Подробнее →
+        <span className="zp-more mt-3">
+          Подробнее
         </span>
       </div>
 
-      <span
-        aria-hidden="true"
-        className="shrink-0 text-lg text-muted transition-colors group-hover:text-accent"
-      >
-        →
-      </span>
     </Link>
   );
 }

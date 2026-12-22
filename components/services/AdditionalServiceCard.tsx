@@ -75,8 +75,8 @@ export function AdditionalServiceCard({
         ) : null}
 
         <div className="mt-auto pt-3">
-          <Link href={service.href} className="zp-detail" aria-label={`Подробнее — ${service.title}`}>
-            Подробнее →
+          <Link href={service.href} className="zp-more" aria-label={`Подробнее — ${service.title}`}>
+            Подробнее
           </Link>
         </div>
       </div>

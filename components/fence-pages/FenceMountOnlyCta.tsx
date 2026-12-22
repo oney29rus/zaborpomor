@@ -23,9 +23,9 @@ export function FenceMountOnlyCta() {
           </div>
           <Link
             href={MONTAZH_IZ_MATERIALA_HREF}
-            className="zp-detail"
+            className="zp-more sm:max-w-48"
           >
-            Подробнее →
+            Подробнее
           </Link>
         </div>
       </div>
