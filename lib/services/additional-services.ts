@@ -5,7 +5,7 @@ import type {
 } from "./types";
 import {
   GATE_AUTOMATION_NICE_PRICE,
-  KARKAS_PRICE_PER_METER,
+  KARKAS_PRICE_LABEL,
   SCREW_PILE_PRICE_FROM,
   SLIDING_GATE_PRICE,
   SWING_GATES_PRICE,
@@ -41,7 +41,7 @@ export const ADDITIONAL_SERVICES: AdditionalService[] = [
     id: "karkas-zabora",
     slug: "karkas-zabora",
     title: "Каркас забора",
-    priceLabel: `от ${formatServicePricePerUnit(KARKAS_PRICE_PER_METER, "m")}`,
+    priceLabel: KARKAS_PRICE_LABEL,
     shortDescription:
       "Металлические столбы и лаги — готовая основа под монтаж материала забора.",
     image: SERVICE_IMAGES.karkasZabora,
