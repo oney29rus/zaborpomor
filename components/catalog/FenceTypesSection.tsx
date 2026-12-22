@@ -1,6 +1,5 @@
 import { FENCE_CATALOG } from "@/lib/catalog/fence-types";
 import {
-  HOME_SECTION_CONTENT_MT,
   HOME_SECTION_DESC,
   HOME_SECTION_PY,
   HOME_SECTION_TITLE,
@@ -19,16 +18,16 @@ export function FenceTypesSection() {
           <p className={SECTION_LABEL}>Виды заборов</p>
           <h2 className={HOME_SECTION_TITLE}>Выберите забор для своего участка</h2>
           <p className={HOME_SECTION_DESC}>
-            Покажем популярные варианты с материалом и монтажом. Точную
+            Покажем популярные варианты с материалом и монтажом. Предварительную
             стоимость можно рассчитать под размеры вашего участка.
           </p>
         </div>
 
         <div
-          className={`${HOME_SECTION_CONTENT_MT} grid grid-cols-2 gap-3 sm:gap-6 lg:grid-cols-3 lg:gap-5`}
+          className="mt-5 grid grid-cols-2 gap-x-3.5 gap-y-5 sm:gap-6 lg:mt-7 lg:grid-cols-3 lg:gap-8"
         >
           {FENCE_CATALOG.map((item) => (
-            <FenceTypeCard key={item.slug} item={item} compactMobile />
+            <FenceTypeCard key={item.slug} item={item} />
           ))}
         </div>
       </div>
