@@ -8,7 +8,7 @@ const baseClassName =
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    "bg-accent text-white hover:bg-accent-hover focus-visible:outline-accent",
+    "zp-action",
   secondary:
     "border border-border bg-surface text-foreground hover:border-muted hover:bg-background focus-visible:outline-accent",
 };

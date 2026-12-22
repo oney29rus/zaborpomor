@@ -5,7 +5,6 @@ import {
   SECTION_CONTAINER,
   SECTION_CONTENT_MT,
   SECTION_DESC,
-  SECTION_LINK,
   SECTION_TITLE,
 } from "@/lib/section-styles";
 
@@ -45,7 +44,7 @@ export function FencePricingSection({ pricing }: FencePricingSectionProps) {
             </p>
 
             <div className="mt-5">
-              <Link href={pricing.ctaHref} className={SECTION_LINK}>
+              <Link href={pricing.ctaHref} className="zp-action min-h-12 items-center justify-center px-5 py-3 text-center text-sm font-semibold sm:text-base inline-flex">
                 {pricing.ctaLabel} →
               </Link>
             </div>

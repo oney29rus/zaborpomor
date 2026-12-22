@@ -67,7 +67,7 @@ export function Hero() {
         </Link>
 
         <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-[auto_auto] lg:justify-start">
-          <a href="#calculator" className={`${action} bg-[#11783f] text-white hover:bg-[#0b6333]`}>
+          <a href="#calculator" className={`${action} zp-action`}>
             <Icon name="calculator" />
             Рассчитать стоимость
           </a>
