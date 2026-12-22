@@ -193,8 +193,8 @@ const RANGE_PER_METER: Record<FenceTypeId, number> = {
   "3d-setka": 300,
   "svarka-setka": 300,
   "svarka-setka-pvh": 300,
-  "shtaketnik-shahmatka": 0,
-  karkas: 0,
+  "shtaketnik-shahmatka": 400,
+  karkas: 300,
 };
 
 export function getMeterRange(id: FenceTypeId, height: FenceHeight, extra = 0): PriceRange {

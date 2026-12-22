@@ -1,11 +1,11 @@
+import { lengthDiscountNote } from "@/lib/pricing/fence-price-labels";
 import { HERO_BENEFITS } from "@/lib/constants";
 import { SERVICE_PAGE_GEO } from "@/lib/service-pages/shared-geo";
 import type { ServicePageContent } from "@/lib/service-pages/types";
 import {
-  KARKAS_PRICE_PER_METER,
+  KARKAS_PRICE_LABEL,
   SERVICE_IMAGE_ALTS,
   SERVICE_IMAGES,
-  formatServicePricePerUnit,
 } from "@/lib/services";
 
 const CANONICAL_PATH = "/uslugi/karkas-zabora/";
@@ -14,9 +14,9 @@ export const KARKAS_ZABORA_PAGE: ServicePageContent = {
   slug: "karkas-zabora",
   seo: {
     title:
-      "Каркас забора под ключ в Архангельске — цена от 2 000 ₽/м | Заборы Поморья",
+      `Каркас забора под ключ в Архангельске — цена ${KARKAS_PRICE_LABEL} | Заборы Поморья`,
     description:
-      "Установка металлического каркаса забора в Архангельске и области. Столбы, лаги, сварка и монтаж на участке — от 2 000 ₽/м.",
+      `Установка металлического каркаса забора в Архангельске и области. Столбы, лаги, сварка и монтаж на участке — ${KARKAS_PRICE_LABEL}.`,
     canonicalPath: CANONICAL_PATH,
   },
   breadcrumbs: [
@@ -29,7 +29,7 @@ export const KARKAS_ZABORA_PAGE: ServicePageContent = {
     title: "Каркас забора под ключ\nв Архангельске",
     description:
       "Установим металлический каркас для дальнейшего монтажа профнастила, металлоштакетника, деревянного штакетника и других материалов.",
-    priceLabel: `от ${formatServicePricePerUnit(KARKAS_PRICE_PER_METER, "m")}`,
+    priceLabel: KARKAS_PRICE_LABEL,
     priceCaption: "металлический каркас с монтажом",
     primaryCtaLabel: "Рассчитать стоимость каркаса",
     primaryCtaHref: "#request",
@@ -53,11 +53,11 @@ export const KARKAS_ZABORA_PAGE: ServicePageContent = {
     rows: [
       {
         label: "Каркас забора",
-        value: `от ${formatServicePricePerUnit(KARKAS_PRICE_PER_METER, "m")}`,
+        value: KARKAS_PRICE_LABEL,
       },
     ],
     disclaimer:
-      "Точная цена зависит от длины, высоты, типа грунта и особенностей участка.",
+      `Цена зависит от высоты каркаса, длины и толщины стенки столбов, шага между ними и грунта на участке. ${lengthDiscountNote}`,
     ctaLabel: "Рассчитать стоимость каркаса",
     ctaHref: "#request",
     priceIncludes: {
@@ -125,7 +125,7 @@ export const KARKAS_ZABORA_PAGE: ServicePageContent = {
       {
         id: "karkas-price",
         question: "Сколько стоит каркас забора?",
-        answer: `Ориентировочная цена — от ${formatServicePricePerUnit(KARKAS_PRICE_PER_METER, "m")} с монтажом. Итог зависит от длины, высоты и условий на участке.`,
+        answer: `Ориентировочная цена — ${KARKAS_PRICE_LABEL} с монтажом. Итог зависит от длины, высоты и условий на участке.`,
       },
       {
         id: "karkas-materials",

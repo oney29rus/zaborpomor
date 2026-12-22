@@ -1,8 +1,6 @@
-import { getFenceTypeConfig } from "@/lib/calculator/prices";
+import { meterLabel } from "@/lib/pricing/fence-price-labels";
 
-/** Каркас забора за п.м. — из централизованного конфига цен. */
-export const KARKAS_PRICE_PER_METER =
-  getFenceTypeConfig("karkas").pricePerMeter15 ?? 2_000;
+export const KARKAS_PRICE_LABEL = meterLabel("karkas", 1.5);
 
 export {
   GATE_AUTOMATION_NICE_PRICE,
